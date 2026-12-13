@@ -560,19 +560,40 @@
       return 'CHRISMA-' + toBase64Url(out);
     }
 
+    function extractCodeToken(raw) {
+      const cleaned = String(raw || '').trim();
+      const hashMatch = cleaned.match(/#code=([^\s&]+)/);
+      if (hashMatch) return decodeURIComponent(hashMatch[1]).replace(/\s+/g, '');
+      const tokenMatch = cleaned.match(/CHRISMA-[A-Za-z0-9+/=_-]*(?:[\r\n]+[A-Za-z0-9+/=_-]+)*/);
+      if (tokenMatch) return tokenMatch[0].replace(/\s+/g, '');
+      return cleaned.replace(/\s+/g, '');
+    }
+
     function decodeSecretCode(rawCode) {
-      const trimmed = rawCode.trim();
-      const body = trimmed.startsWith('CHRISMA-') ? trimmed.slice(8) : trimmed;
+      const token = extractCodeToken(rawCode);
+      const body = token.startsWith('CHRISMA-') ? token.slice(8) : token;
       const bytes = fromBase64Url(body);
-      if (bytes.length <= 6) throw new Error('Invalid');
-      const salt = bytes.slice(0, 6);
-      const utf8 = new Uint8Array(bytes.length - 6);
-      for (let i = 0; i < utf8.length; i++) {
-        utf8[i] = bytes[6 + i] ^ salt[i % salt.length] ^ CODE_SALT.charCodeAt(i % CODE_SALT.length);
+
+      if (bytes.length > 6) {
+        try {
+          const salt = bytes.slice(0, 6);
+          const utf8 = new Uint8Array(bytes.length - 6);
+          for (let i = 0; i < utf8.length; i++) {
+            utf8[i] = bytes[6 + i] ^ salt[i % salt.length] ^ CODE_SALT.charCodeAt(i % CODE_SALT.length);
+          }
+          const data = JSON.parse(new TextDecoder().decode(utf8));
+          if (data && data.g && data.r) return data;
+        } catch (_) {}
       }
-      const data = JSON.parse(new TextDecoder().decode(utf8));
-      if (!data || !data.g || !data.r) throw new Error('Invalid');
-      return data;
+
+      const legacyKey = 'CHRISMA2026FAMILY';
+      const legacyUtf8 = new Uint8Array(bytes.length);
+      for (let i = 0; i < bytes.length; i++) {
+        legacyUtf8[i] = bytes[i] ^ legacyKey.charCodeAt(i % legacyKey.length);
+      }
+      const legacyData = JSON.parse(new TextDecoder().decode(legacyUtf8));
+      if (!legacyData || !legacyData.g || !legacyData.r) throw new Error('Invalid');
+      return legacyData;
     }
 
     // Confetti
