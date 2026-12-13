@@ -155,15 +155,6 @@
       color: #f43f5e;
       font-size: 0.84rem;
     }
-    .mission-box {
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      text-align: left;
-      font-size: 0.84rem;
-    }
-
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 40;
       background: rgba(0,0,0,0.65);
@@ -252,10 +243,6 @@
         </div>
 
         <div class="row-between" style="padding-top:10px;border-top:1px solid var(--border);">
-          <label class="row" style="cursor:pointer;font-size:0.84rem;">
-            <input id="input-missions" type="checkbox" />
-            <span>Include fun <strong>Secret Chrisma Missions</strong></span>
-          </label>
           <label class="row" style="cursor:pointer;font-size:0.84rem;">
             <input id="input-symmetric" type="checkbox" checked />
             <span>Symmetric exclusions (both ways)</span>
@@ -489,13 +476,6 @@
           <div id="reveal-hint-text" style="font-size:0.9rem;margin-top:2px;"></div>
         </div>
         <div id="reveal-meta-box" class="row" style="justify-content:center;"></div>
-        <div id="reveal-mission-box" class="mission-box hidden">
-          <div class="row-between">
-            <strong style="color:var(--amber);">🕵️ Secret Mission</strong>
-            <button type="button" id="btn-reroll-mission" style="padding:3px 8px;font-size:0.74rem;">New Mission</button>
-          </div>
-          <p id="reveal-mission-text" style="margin-top:4px;"></p>
-        </div>
         <button type="button" id="btn-lock-card" class="btn-primary full" style="padding:12px;">🔒 Got It — Hide &amp; Lock Card</button>
       </div>
     </div>
@@ -518,20 +498,6 @@
   <script>
     const STORAGE_KEY = 'chrisma_family11_whatsapp_v1';
     const CODE_SALT = 'CHRISMA2026FAMILY';
-
-    const SECRET_MISSIONS = [
-      "Write a 2-line rhyming clue about yourself on the gift tag without signing your name.",
-      "Wrap the gift with a funny decoy box or extra layers of newspaper.",
-      "Attach a mini candy cane or chocolate with a mysterious 'From Your Chrisma' note.",
-      "Give your recipient one playful compliment on Christmas morning without giving yourself away.",
-      "Draw a tiny secret symbol (star or snowman) inside the card as your calling card.",
-      "Include one handmade or handwritten memory note alongside the gift.",
-      "Drop a harmless red-herring clue during the week so they suspect someone else!",
-      "Wrap the gift using at least two festive colors (red, green, gold, or silver).",
-      "Add a 'Guess Who?' multiple-choice card listing 3 possible family members.",
-      "Place the gift under the tree at a sneaky moment when nobody is watching.",
-      "Write your gift tag in ALL CAPS to disguise your handwriting!"
-    ];
 
     const SAMPLE_11_NAMES = [
       "Grandpa Joe", "Grandma Mary", "Dad", "Mom",
@@ -569,7 +535,6 @@
         organizerPin: '',
         hostedUrl: detectHostedUrl(),
         waMode: 'secret',
-        includeMissions: true,
         symmetricExclusions: true,
         members: createDefaultMembers(11),
         draw: null,
@@ -768,7 +733,6 @@
           receiver.hint ? `💡 Gift Hint: ${receiver.hint}` : '',
           state.budget.trim() ? `💰 Budget: ${state.budget.trim()}` : '',
           state.exchangeDate.trim() ? `📅 Exchange Date: ${state.exchangeDate.trim()}` : '',
-          state.includeMissions !== false ? `🕵️ Secret Mission: ${entry.mission}` : '',
           `Keep it a secret until Christmas! 🎅`
         ].filter(Boolean);
         return lines.join('\n');
@@ -780,8 +744,7 @@
         r: receiver.name,
         h: receiver.hint || '',
         b: state.budget || '',
-        d: state.exchangeDate || '',
-        m: state.includeMissions !== false ? entry.mission : ''
+        d: state.exchangeDate || ''
       });
 
       const baseUrl = (state.hostedUrl || '').trim().replace(/#.*$/, '');
@@ -823,7 +786,6 @@
       document.getElementById('input-budget').value = state.budget || '';
       document.getElementById('input-date').value = state.exchangeDate || '';
       document.getElementById('input-pin').value = state.organizerPin || '';
-      document.getElementById('input-missions').checked = state.includeMissions !== false;
       document.getElementById('input-symmetric').checked = state.symmetricExclusions !== false;
 
       document.getElementById('named-counter').textContent = getActiveMembers().length;
@@ -1068,7 +1030,6 @@
             ${data.b ? `<span class="badge">💰 Budget: ${escapeHtml(data.b)}</span>` : ''}
             ${data.d ? `<span class="badge">📅 ${escapeHtml(data.d)}</span>` : ''}
           </div>
-          ${data.m ? `<div class="mission-box"><strong>🕵️ Secret Mission:</strong> ${escapeHtml(data.m)}</div>` : ''}
         `;
         res.classList.remove('hidden');
         launchConfetti();
@@ -1095,7 +1056,6 @@
     document.getElementById('input-budget').addEventListener('input', e => { state.budget = e.target.value; saveState(); });
     document.getElementById('input-date').addEventListener('input', e => { state.exchangeDate = e.target.value; saveState(); });
     document.getElementById('input-pin').addEventListener('input', e => { state.organizerPin = e.target.value; organizerUnlockedSession = false; saveState(); });
-    document.getElementById('input-missions').addEventListener('change', e => { state.includeMissions = e.target.checked; saveState(); renderWhatsApp(); });
     document.getElementById('input-symmetric').addEventListener('change', e => { state.symmetricExclusions = e.target.checked; saveState(); });
 
     document.getElementById('btn-sample-names').addEventListener('click', () => {
@@ -1214,12 +1174,10 @@
         err.classList.remove('hidden'); return;
       }
 
-      const missions = shuffle(SECRET_MISSIONS);
       const assignments = {};
-      snapshot.forEach((m, i) => {
+      snapshot.forEach(m => {
         assignments[m.id] = {
           receiverId: raw[m.id],
-          mission: missions[i % missions.length],
           revealed: false,
           locked: false,
           waSent: false,
@@ -1285,10 +1243,9 @@
         const snapshot = state.draw.membersSnapshot;
         const raw = solveChrismaDraw(snapshot);
         if (!raw) return;
-        const missions = shuffle(SECRET_MISSIONS);
-        snapshot.forEach((m, i) => {
+        snapshot.forEach(m => {
           state.draw.assignments[m.id] = {
-            receiverId: raw[m.id], mission: missions[i % missions.length],
+            receiverId: raw[m.id],
             revealed: false, locked: false, waSent: false,
             guessId: '', guessedCorrectly: null, partyRevealed: false
           };
@@ -1353,24 +1310,9 @@
       if (state.exchangeDate.trim()) pills.push(`<span class="badge">📅 ${escapeHtml(state.exchangeDate.trim())}</span>`);
       document.getElementById('reveal-meta-box').innerHTML = pills.join('');
 
-      const mBox = document.getElementById('reveal-mission-box');
-      if (state.includeMissions !== false) {
-        document.getElementById('reveal-mission-text').textContent = entry.mission;
-        mBox.classList.remove('hidden');
-      } else mBox.classList.add('hidden');
-
       document.getElementById('modal-curtain').classList.add('hidden');
       document.getElementById('modal-revealed').classList.remove('hidden');
       launchConfetti();
-    });
-
-    document.getElementById('btn-reroll-mission').addEventListener('click', () => {
-      if (!currentModalGiverId || !state.draw) return;
-      const entry = state.draw.assignments[currentModalGiverId];
-      const others = SECRET_MISSIONS.filter(m => m !== entry.mission);
-      entry.mission = others[cryptoRandInt(others.length)];
-      document.getElementById('reveal-mission-text').textContent = entry.mission;
-      saveState();
     });
 
     document.getElementById('btn-lock-card').addEventListener('click', () => {
