@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Family Chrisma — 11-Player Secret Gift Game</title>
+  <title>Family Chrisma — Secret Gift Game</title>
   <meta name="description" content="Tap your private link to unwrap your secret Family Chrisma match!" />
   <meta property="og:title" content="🎄 Family Chrisma — Secret Gift Game" />
   <meta property="og:description" content="Tap your private link to see who you're gifting this Christmas!" />
@@ -21,13 +21,7 @@
       --soft: #f3ece1;
       --primary: #14532d;
       --primary-fg: #ffffff;
-      --crimson: #be123c;
-      --crimson-hover: #9f1239;
       --pine: #047857;
-      --pine-hover: #065f46;
-      --gold: #d97706;
-      --whatsapp: #16a34a;
-      --whatsapp-hover: #15803d;
       --shadow: 0 8px 28px -8px rgba(41, 25, 10, 0.09);
     }
 
@@ -49,6 +43,7 @@
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -60,11 +55,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    #snow-canvas, #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-    }
+    #snow-canvas, #confetti-canvas { position: fixed; inset: 0; pointer-events: none; }
     #snow-canvas { z-index: 1; }
     #confetti-canvas { z-index: 60; }
 
@@ -73,7 +64,7 @@
       z-index: 2;
       max-width: 920px;
       margin: 0 auto;
-      padding: 14px 14px 40px;
+      padding: 14px 14px 44px;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -95,7 +86,6 @@
       padding: 12px 14px;
     }
 
-    /* Festive Twinkling Light Garland */
     .garland {
       display: flex;
       justify-content: space-between;
@@ -106,13 +96,12 @@
       overflow: hidden;
     }
     .bulb {
-      width: 10px;
-      height: 14px;
+      width: 10px; height: 14px;
       border-radius: 50% 50% 55% 55%;
       display: inline-block;
       animation: twinkle 2.2s ease-in-out infinite;
     }
-    .bulb.r { background: #ef4444; box-shadow: 0 0 8px rgba(239, 68, 68, 0.65); animation-delay: 0s; }
+    .bulb.r { background: #ef4444; box-shadow: 0 0 8px rgba(239, 68, 68, 0.65); }
     .bulb.g { background: #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.65); animation-delay: 0.6s; }
     .bulb.y { background: #f59e0b; box-shadow: 0 0 8px rgba(245, 158, 11, 0.65); animation-delay: 1.2s; }
     .bulb.b { background: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.6); animation-delay: 1.7s; }
@@ -170,7 +159,6 @@
     button:hover, .btn-link:hover { opacity: 0.92; border-color: var(--muted); }
     button:active, .btn-link:active { transform: scale(0.97); }
 
-    .btn-primary { background: var(--primary); color: var(--primary-fg); border-color: transparent; }
     .btn-pine { background: linear-gradient(135deg, #059669, #047857); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(4, 120, 87, 0.25); }
     .btn-crimson { background: linear-gradient(135deg, #e11d48, #be123c); color: #fff; border-color: transparent; box-shadow: 0 4px 14px rgba(190, 18, 60, 0.28); }
     .btn-whatsapp { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.24); }
@@ -183,30 +171,6 @@
       font-size: 0.75rem;
       background: var(--soft);
       border: 1px solid var(--border);
-    }
-
-    /* Guided Stepper Tabs */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-top: 14px;
-      margin-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-    .tab-btn {
-      white-space: nowrap;
-      padding: 9px 15px;
-      border-radius: 999px;
-      background: var(--soft);
-      border-color: var(--border);
-      color: var(--muted);
-    }
-    .tab-btn.active {
-      background: linear-gradient(135deg, #be123c, #9f1239);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 4px 12px rgba(190, 18, 60, 0.25);
     }
 
     .badge {
@@ -237,7 +201,6 @@
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
 
-    /* Interactive Gift Box Curtain */
     .gift-stage {
       padding: 26px 18px;
       border-radius: 18px;
@@ -249,8 +212,7 @@
       gap: 14px;
     }
     .gift-box-btn {
-      width: 116px;
-      height: 116px;
+      width: 116px; height: 116px;
       border-radius: 28px;
       background: linear-gradient(135deg, #e11d48, #be123c);
       border: 3px solid #fbbf24;
@@ -288,32 +250,23 @@
     }
 
     .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 70;
-      padding: 10px 18px;
-      border-radius: 999px;
-      background: var(--primary);
-      color: var(--primary-fg);
-      font-size: 0.84rem;
-      font-weight: 600;
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 70;
+      padding: 10px 18px; border-radius: 999px;
+      background: var(--primary); color: var(--primary-fg);
+      font-size: 0.84rem; font-weight: 600;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
       animation: popIn 0.2s ease-out;
     }
 
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 40;
-      background: rgba(0,0,0,0.65);
-      backdrop-filter: blur(4px);
-      display: flex; align-items: center; justify-content: center;
-      padding: 16px;
+      background: rgba(0,0,0,0.65); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-card {
       background: var(--card-solid); border: 1px solid var(--border);
-      border-radius: 20px; max-width: 420px; width: 100%;
-      padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      border-radius: 20px; max-width: 420px; width: 100%; padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
       display: flex; flex-direction: column; gap: 14px;
     }
 
@@ -354,178 +307,167 @@
           <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,rgba(190,18,60,0.18),rgba(5,150,105,0.18));border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.7rem;">🎄</div>
           <div>
             <h1 id="header-title">Family Christmas 2026</h1>
-            <p class="muted" id="header-subtitle">11-Player Secret Chrisma Draw via WhatsApp</p>
+            <p class="muted" id="header-subtitle">Random Secret Chrisma Draw via WhatsApp</p>
           </div>
         </div>
         <div class="row" id="header-badges">
-          <span class="badge badge-pine" id="badge-count">0 / 11 Named</span>
+          <span class="badge badge-pine" id="badge-count">0 / 10 Named</span>
           <span class="badge badge-gold" id="badge-status">Blind Mode 🔒</span>
         </div>
       </div>
-
-      <nav class="tabs" id="main-tabs" aria-label="Game Navigation">
-        <button type="button" class="tab-btn" data-tab="setup">1. Family List (11)</button>
-        <button type="button" class="tab-btn" data-tab="whatsapp">2. Send on WhatsApp</button>
-        <button type="button" class="tab-btn" data-tab="code">3. Unwrap Gift</button>
-      </nav>
     </header>
 
-    <!-- TAB 1: SETUP -->
-    <section id="tab-setup" class="stack">
-      <div class="card stack">
-        <div class="row-between">
-          <h2>🎅 1. Event &amp; Holiday Rules</h2>
-          <div class="row">
-            <button type="button" id="btn-sample-names">✨ Fill 11 Sample Names</button>
-            <button type="button" id="btn-open-paste">📋 Paste List</button>
-          </div>
+    <!-- STEP 1: FAMILY SETUP (Collapsible once drawn so everything stays on one page) -->
+    <section id="section-setup" class="stack">
+      <!-- Compact Summary Bar shown after Draw -->
+      <div id="setup-collapsed-bar" class="card row-between hidden">
+        <div class="row">
+          <span class="badge badge-pine">Step 1 Done ✅</span>
+          <span style="font-weight:700;font-size:0.92rem;" id="setup-summary-text">Family Members Drawn</span>
         </div>
-
-        <div class="grid-3">
-          <label class="stack-sm">
-            <span class="tiny">Event Title</span>
-            <input id="input-title" type="text" placeholder="Family Christmas 2026" />
-          </label>
-          <div class="stack-sm">
-            <span class="tiny">Gift Budget (optional)</span>
-            <input id="input-budget" type="text" placeholder="e.g. ₹500 or $25" />
-            <div class="row" style="gap:5px;">
-              <button type="button" class="chip-btn" data-budget-preset="₹500">₹500</button>
-              <button type="button" class="chip-btn" data-budget-preset="₹1,000">₹1,000</button>
-              <button type="button" class="chip-btn" data-budget-preset="$20">$20</button>
-              <button type="button" class="chip-btn" data-budget-preset="$50">$50</button>
-            </div>
-          </div>
-          <label class="stack-sm">
-            <span class="tiny">Gift Exchange Date</span>
-            <input id="input-date" type="text" placeholder="e.g. Dec 25, 7 PM" />
-          </label>
-        </div>
-
-        <div class="inner-box stack-sm">
-          <label class="stack-sm">
-            <span class="tiny"><strong>🛡️ Organizer Browser Guard</strong> — stops you from accidentally opening other players' WhatsApp links on this browser:</span>
-            <select id="select-organizer-self"></select>
-          </label>
-        </div>
-
-        <div class="row-between" style="padding-top:8px;border-top:1px solid var(--border);">
-          <label class="row" style="cursor:pointer;font-size:0.84rem;">
-            <input id="input-symmetric" type="checkbox" checked />
-            <span>Symmetric exclusions (if A can't draw B, B can't draw A)</span>
-          </label>
-          <span class="tiny">🔒 Matches scramble immediately with zero answer key</span>
-        </div>
+        <button type="button" id="btn-expand-setup">✏️ Edit Family List</button>
       </div>
 
-      <div id="paste-box" class="card stack hidden animate-pop">
-        <div class="row-between">
-          <h3>📋 Paste Family Names (one per line or comma-separated)</h3>
-          <button type="button" id="btn-close-paste">Close ✕</button>
-        </div>
-        <textarea id="paste-textarea" rows="4" placeholder="Grandpa Joe&#10;Grandma Mary&#10;Mom&#10;Dad..."></textarea>
-        <div class="row" style="justify-content:flex-end;">
-          <button type="button" id="btn-apply-paste" class="btn-pine">Apply Names</button>
-        </div>
-      </div>
-
-      <div class="card stack">
-        <div class="row-between">
-          <div>
-            <h2>🎁 2. Family Members (<span id="named-counter">0</span> / <span id="total-counter">11</span> ready)</h2>
-            <p class="tiny">Add everyone's name, an optional gift hint, and optional "Cannot Draw" rules for couples.</p>
-          </div>
-          <div class="row">
-            <button type="button" id="btn-add-member">+ Add Slot</button>
-            <button type="button" id="btn-reset-11">Reset to 11</button>
-          </div>
-        </div>
-
-        <div id="members-list" class="stack"></div>
-        <div id="setup-error" class="alert-error hidden"></div>
-
-        <div class="row-between" style="padding-top:12px;border-top:1px solid var(--border);">
-          <p class="tiny">Every family member gets 1 random person to gift, never themselves.</p>
-          <button type="button" id="btn-generate-draw" class="btn-crimson" style="padding:12px 20px;font-size:0.92rem;">
-            🎄 Draw Secret Chrisma Matches
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: WHATSAPP LINKS -->
-    <section id="tab-whatsapp" class="stack hidden">
-      <div id="wa-empty" class="card stack hidden" style="text-align:center;padding:38px 16px;">
-        <div style="font-size:2.8rem;">🎁</div>
-        <h2>No Chrisma Draw Created Yet</h2>
-        <p class="muted">Enter your 11 family members in Family List and click "Draw Secret Chrisma Matches".</p>
-        <div><button type="button" class="btn-crimson" onclick="switchTab('setup')">Go to Family List</button></div>
-      </div>
-
-      <div id="wa-active" class="stack">
+      <div id="setup-expanded-body" class="stack">
         <div class="card stack">
           <div class="row-between">
-            <div>
-              <h2>📲 Send Private WhatsApp Links</h2>
-              <p class="muted">Every link is scrambled. Even you cannot view someone else's match on this browser!</p>
+            <h2>🎅 Step 1: Event &amp; Holiday Rules</h2>
+            <div class="row">
+              <button type="button" id="btn-open-paste">📋 Paste List</button>
             </div>
-            <span class="badge badge-pine" id="wa-sent-counter">0 / 11 Sent</span>
           </div>
 
-          <div class="progress-track"><div class="progress-fill" id="wa-progress-bar" style="width:0%"></div></div>
-          <div id="wa-done-banner" class="hidden guard-banner" style="text-align:center;font-weight:600;">
-            🎉 Ho Ho Ho! All family members have been sent their secret Chrisma link!
-          </div>
-
-          <div class="guard-banner" id="guard-status-banner"></div>
-
-          <div id="wa-url-box" class="inner-box stack-sm">
+          <div class="grid-3">
             <label class="stack-sm">
-              <span class="tiny"><strong>Hosted Game Link</strong> (auto-filled when hosted on GitHub Pages):</span>
-              <input id="input-hosted-url" type="url" placeholder="https://<username>.github.io/<repo>/" />
+              <span class="tiny">Event Title</span>
+              <input id="input-title" type="text" placeholder="Family Christmas 2026" />
+            </label>
+            <div class="stack-sm">
+              <span class="tiny">Gift Budget (optional)</span>
+              <input id="input-budget" type="text" placeholder="e.g. ₹500 or $25" />
+              <div class="row" style="gap:5px;">
+                <button type="button" class="chip-btn" data-budget-preset="₹500">₹500</button>
+                <button type="button" class="chip-btn" data-budget-preset="₹1,000">₹1,000</button>
+                <button type="button" class="chip-btn" data-budget-preset="$20">$20</button>
+                <button type="button" class="chip-btn" data-budget-preset="$50">$50</button>
+              </div>
+            </div>
+            <label class="stack-sm">
+              <span class="tiny">Gift Exchange Date</span>
+              <input id="input-date" type="text" placeholder="e.g. Dec 25, 7 PM" />
             </label>
           </div>
 
-          <div class="inner-box row-between">
-            <div>
-              <div style="font-weight:700;font-size:0.86rem;">📢 Post Rules in Your Family WhatsApp Group</div>
-              <div class="tiny">Shares the budget &amp; exchange date with everyone (zero spoilers).</div>
-            </div>
-            <div class="row">
-              <button type="button" id="btn-copy-group-intro">📋 Copy Group Message</button>
-              <a id="link-wa-group-intro" href="#" target="_blank" rel="noopener noreferrer" class="btn-link btn-whatsapp">💬 Send to Group</a>
-            </div>
+          <div class="inner-box stack-sm">
+            <label class="stack-sm">
+              <span class="tiny"><strong>🛡️ Organizer Browser Guard</strong> — stops you from accidentally opening other players' WhatsApp links on this browser:</span>
+              <select id="select-organizer-self"></select>
+            </label>
+          </div>
+
+          <div class="row-between" style="padding-top:8px;border-top:1px solid var(--border);">
+            <label class="row" style="cursor:pointer;font-size:0.84rem;">
+              <input id="input-symmetric" type="checkbox" checked />
+              <span>Symmetric exclusions (if A can't draw B, B can't draw A)</span>
+            </label>
+            <span class="tiny">🔒 Matches scramble immediately with zero answer key</span>
           </div>
         </div>
 
-        <div id="wa-list" class="grid-2"></div>
+        <div id="paste-box" class="card stack hidden animate-pop">
+          <div class="row-between">
+            <h3>📋 Paste Family Names (one per line or comma-separated)</h3>
+            <button type="button" id="btn-close-paste">Close ✕</button>
+          </div>
+          <textarea id="paste-textarea" rows="4" placeholder="Grandpa Joe&#10;Grandma Mary&#10;Mom&#10;Dad..."></textarea>
+          <div class="row" style="justify-content:flex-end;">
+            <button type="button" id="btn-apply-paste" class="btn-pine">Apply Names</button>
+          </div>
+        </div>
 
-        <div class="card row-between">
-          <span class="tiny">Want a new random draw or need to edit a name?</span>
-          <div class="row">
-            <button type="button" id="btn-wa-reshuffle" class="btn-gold-soft">🎲 Redraw Everyone</button>
-            <button type="button" id="btn-wa-reset" class="btn-danger-soft">Edit Family List</button>
+        <div class="card stack">
+          <div class="row-between">
+            <div>
+              <h2>🎁 Family Members (<span id="named-counter">0</span> / <span id="total-counter">10</span> named)</h2>
+              <p class="tiny">Starts with 10 slots—add as many members as you want, plus optional gift hints &amp; rules.</p>
+            </div>
+            <div class="row">
+              <button type="button" id="btn-add-member">+ Add Member</button>
+              <button type="button" id="btn-add-five">+5</button>
+              <button type="button" id="btn-reset-default">Reset to 10</button>
+            </div>
+          </div>
+
+          <div id="members-list" class="stack"></div>
+          <div id="setup-error" class="alert-error hidden"></div>
+
+          <div class="row-between" style="padding-top:12px;border-top:1px solid var(--border);">
+            <p class="tiny">Every family member gets 1 random person to gift, never themselves.</p>
+            <button type="button" id="btn-generate-draw" class="btn-crimson" style="padding:12px 20px;font-size:0.92rem;">
+              🎄 Draw Secret Chrisma Matches
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: UNWRAP GIFT (GUEST LINK LANDING & CODE DECODER) -->
-    <section id="tab-code" class="stack hidden">
-      <div class="card stack animate-pop" style="max-width:540px;margin:0 auto;width:100%;">
-        <div id="unwrap-form" class="stack" style="text-align:center;">
-          <div style="font-size:2.6rem;">🎁</div>
-          <h2>Unwrap Your Secret Chrisma</h2>
-          <p class="muted">Paste your private <code>CHRISMA-...</code> code or full WhatsApp link below to see who you're gifting!</p>
-          <textarea id="decode-input" rows="3" placeholder="Paste CHRISMA-... code or link here" style="font-family:monospace;font-size:0.8rem;"></textarea>
-          <button type="button" id="btn-decode-code" class="btn-crimson full" style="padding:13px;font-size:0.94rem;">🎁 Unwrap My Gift</button>
+    <!-- STEP 2: SEND ON WHATSAPP (Appears right below Step 1 after draw!) -->
+    <section id="section-whatsapp" class="stack hidden animate-pop">
+      <div class="card stack">
+        <div class="row-between">
+          <div>
+            <h2>📲 Step 2: Send Private WhatsApp Links</h2>
+            <p class="muted">Every link is scrambled. Even you cannot view someone else's match on this browser!</p>
+          </div>
+          <span class="badge badge-pine" id="wa-sent-counter">0 / 10 Sent</span>
         </div>
 
-        <div id="decode-error" class="alert-error hidden"></div>
-        <div id="decode-result" class="stack hidden" style="text-align:center;"></div>
+        <div class="progress-track"><div class="progress-fill" id="wa-progress-bar" style="width:0%"></div></div>
+        <div id="wa-done-banner" class="hidden guard-banner" style="text-align:center;font-weight:600;">
+          🎉 Ho Ho Ho! All family members have been sent their secret Chrisma link!
+        </div>
 
+        <div class="guard-banner" id="guard-status-banner"></div>
+
+        <div id="wa-url-box" class="inner-box stack-sm">
+          <label class="stack-sm">
+            <span class="tiny"><strong>Hosted Game Link</strong> (auto-filled when hosted on GitHub Pages):</span>
+            <input id="input-hosted-url" type="url" placeholder="https://<username>.github.io/<repo>/" />
+          </label>
+        </div>
+
+        <div class="inner-box row-between">
+          <div>
+            <div style="font-weight:700;font-size:0.86rem;">📢 Post Rules in Your Family WhatsApp Group</div>
+            <div class="tiny">Shares the budget &amp; exchange date with everyone (zero spoilers).</div>
+          </div>
+          <div class="row">
+            <button type="button" id="btn-copy-group-intro">📋 Copy Group Message</button>
+            <a id="link-wa-group-intro" href="#" target="_blank" rel="noopener noreferrer" class="btn-link btn-whatsapp">💬 Send to Group</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="wa-list" class="grid-2"></div>
+
+      <div class="card row-between">
+        <span class="tiny">Want a fresh random draw or start over?</span>
+        <div class="row">
+          <button type="button" id="btn-wa-reshuffle" class="btn-gold-soft">🎲 Redraw Everyone</button>
+          <button type="button" id="btn-wa-reset" class="btn-danger-soft">Clear Draw</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVATE LINK REVEAL (Only shown when opened via #code=... link or organizer's own match button) -->
+    <section id="section-guest-reveal" class="stack hidden">
+      <div class="card stack animate-pop" style="max-width:540px;margin:0 auto;width:100%;">
+        <div id="reveal-content" class="stack" style="text-align:center;"></div>
         <div id="guest-footer" class="hidden" style="padding-top:10px;border-top:1px dashed var(--border);text-align:center;">
           <button type="button" id="btn-host-own-game" class="chip-btn">🎄 Want to host your own Family Chrisma? Start New Game</button>
+        </div>
+        <div id="self-back-footer" class="hidden" style="padding-top:10px;border-top:1px dashed var(--border);text-align:center;">
+          <button type="button" id="btn-back-to-list" class="chip-btn">← Back to WhatsApp List</button>
         </div>
       </div>
     </section>
@@ -548,17 +490,11 @@
     const GUARD_STORAGE_KEY = 'chrisma_org_guard_v1';
     const CODE_SALT = 'CHRISMA2026BLIND';
 
-    const SAMPLE_11_NAMES = [
-      "Grandpa Joe", "Grandma Mary", "Dad", "Mom",
-      "Uncle Sam", "Aunt Clara", "Alex", "Priya",
-      "Leo", "Maya", "Baby Noor"
-    ];
-
     function uid() {
       return 'm_' + Math.random().toString(36).slice(2, 9);
     }
 
-    function createDefaultMembers(count = 11) {
+    function createDefaultMembers(count = 10) {
       return Array.from({ length: count }, () => ({ id: uid(), name: '', hint: '', excludeIds: [] }));
     }
 
@@ -574,7 +510,12 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.members)) return parsed;
+          if (parsed && Array.isArray(parsed.members)) {
+            if (!parsed.draw && parsed.members.every(m => !String(m.name || '').trim())) {
+              parsed.members = createDefaultMembers(10);
+            }
+            return parsed;
+          }
         }
       } catch (_) {}
       return {
@@ -584,16 +525,17 @@
         hostedUrl: detectHostedUrl(),
         organizerSelfId: '',
         symmetricExclusions: true,
-        members: createDefaultMembers(11),
-        draw: null,
-        activeTab: 'setup'
+        members: createDefaultMembers(10),
+        draw: null
       };
     }
 
     let state = loadState();
     if (!state.hostedUrl) state.hostedUrl = detectHostedUrl();
     let expandedExclusionsId = null;
+    let setupExpanded = !state.draw;
     let guestLinkMode = false;
+    let selfRevealMode = false;
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
@@ -656,12 +598,8 @@
       if (!copied) {
         try {
           const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.focus();
-          ta.select();
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.focus(); ta.select();
           copied = document.execCommand('copy');
           document.body.removeChild(ta);
         } catch (_) {}
@@ -685,7 +623,6 @@
       return false;
     }
 
-    // Crypto random + MRV backtracking derangement solver
     function cryptoRandInt(max) {
       const arr = new Uint32Array(1);
       crypto.getRandomValues(arr);
@@ -746,7 +683,6 @@
       return backtrack(0) ? assignment : null;
     }
 
-    // Randomized salted URL-safe Secret Code + backward-compatible decoder
     function toBase64Url(bytes) {
       let binary = '';
       for (const b of bytes) binary += String.fromCharCode(b);
@@ -810,32 +746,24 @@
       return legacyData;
     }
 
-    // Gentle Snowfall + Confetti
     function startSnowfall() {
       const canvas = document.getElementById('snow-canvas');
       const ctx = canvas.getContext('2d');
       let w = canvas.width = window.innerWidth;
       let h = canvas.height = window.innerHeight;
       const flakes = Array.from({ length: 38 }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
+        x: Math.random() * w, y: Math.random() * h,
         r: Math.random() * 2.5 + 1.2,
         vy: Math.random() * 0.55 + 0.25,
         vx: (Math.random() - 0.5) * 0.35,
         alpha: Math.random() * 0.45 + 0.2
       }));
-
-      window.addEventListener('resize', () => {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-      });
-
+      window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
       function drawSnow() {
         const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
         ctx.clearRect(0, 0, w, h);
         for (const f of flakes) {
-          f.y += f.vy;
-          f.x += f.vx;
+          f.y += f.vy; f.x += f.vx;
           if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
           if (f.x > w + 5) f.x = -5;
           if (f.x < -5) f.x = w + 5;
@@ -853,19 +781,14 @@
     function launchConfetti() {
       const canvas = document.getElementById('confetti-canvas');
       const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
       const colors = ['#e11d48', '#10b981', '#f59e0b', '#fbbf24', '#ef4444', '#22c55e'];
       confettiParticles = Array.from({ length: 85 }, () => ({
         x: canvas.width / 2 + (Math.random() - 0.5) * 160,
         y: canvas.height / 2 - 40,
-        vx: (Math.random() - 0.5) * 12,
-        vy: Math.random() * -12 - 3,
-        size: Math.random() * 7 + 4,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.25,
-        life: 1
+        vx: (Math.random() - 0.5) * 12, vy: Math.random() * -12 - 3,
+        size: Math.random() * 7 + 4, color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * Math.PI * 2, vRot: (Math.random() - 0.5) * 0.25, life: 1
       }));
       if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
       function tick() {
@@ -874,13 +797,9 @@
         for (const p of confettiParticles) {
           p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.rot += p.vRot; p.life -= 0.012;
           if (p.life > 0 && p.y < canvas.height + 20) {
-            alive = true;
-            ctx.save();
-            ctx.globalAlpha = Math.max(0, p.life);
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.rot);
-            ctx.fillStyle = p.color;
-            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            alive = true; ctx.save(); ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+            ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
             ctx.restore();
           }
         }
@@ -889,20 +808,13 @@
       tick();
     }
 
-    function switchTab(tabId) {
-      guestLinkMode = false;
-      state.activeTab = tabId;
-      saveState();
-      render();
-    }
-
     function getActiveMembers() {
       return state.members.filter(m => m.name.trim().length > 0);
     }
 
     function buildGroupKickoffMessage() {
       const title = state.eventTitle.trim() || 'Family Christmas 2026';
-      const count = state.draw ? state.draw.entries.length : getActiveMembers().length || 11;
+      const count = state.draw ? state.draw.entries.length : getActiveMembers().length || 10;
       return [
         `🎄 *${title} — FAMILY CHRISMA (${count} Players)* 🎁`,
         `Everyone gets 1 random family member to gift—and even I can't see who got whom!`,
@@ -917,11 +829,8 @@
     function buildBlindWhatsAppMessage(entry) {
       const title = state.eventTitle.trim() || 'Family Chrisma 2026';
       const baseUrl = (state.hostedUrl || '').trim().replace(/#.*$/, '');
-      if (baseUrl) {
-        const deepLink = `${baseUrl}#code=${encodeURIComponent(entry.code)}`;
-        return `🎄 *${title}* 🎁\nHi *${entry.name}*! Tap your private gift link to unwrap your secret Chrisma:\n\n${deepLink}`;
-      }
-      return `🎄 *${title}* 🎁\nHi *${entry.name}*! Open the Family Chrisma page -> *3. Unwrap Gift* and paste your secret code:\n\n${entry.code}`;
+      const deepLink = `${baseUrl}#code=${encodeURIComponent(entry.code)}`;
+      return `🎄 *${title}* 🎁\nHi *${entry.name}*! Tap your private gift link to unwrap your secret Chrisma:\n\n${deepLink}`;
     }
 
     function renderHeader() {
@@ -932,7 +841,7 @@
         : `${namedCount} / ${state.members.length} Named`;
 
       const statusEl = document.getElementById('badge-status');
-      if (guestLinkMode) {
+      if (guestLinkMode || selfRevealMode) {
         statusEl.textContent = 'Private Reveal 🎁';
       } else if (state.draw) {
         const sentCount = state.draw.entries.filter(e => e.waSent).length;
@@ -941,18 +850,13 @@
         statusEl.textContent = 'Blind Mode 🔒';
       }
 
-      // Clean distraction-free view for guests opening a WhatsApp link
-      document.getElementById('main-tabs').classList.toggle('hidden', guestLinkMode);
+      const hideMain = guestLinkMode || selfRevealMode;
       document.getElementById('header-badges').classList.toggle('hidden', guestLinkMode);
+      document.getElementById('section-setup').classList.toggle('hidden', hideMain);
+      document.getElementById('section-whatsapp').classList.toggle('hidden', hideMain || !state.draw);
+      document.getElementById('section-guest-reveal').classList.toggle('hidden', !hideMain);
       document.getElementById('guest-footer').classList.toggle('hidden', !guestLinkMode);
-
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-tab') === state.activeTab);
-      });
-
-      ['setup', 'whatsapp', 'code'].forEach(id => {
-        document.getElementById('tab-' + id).classList.toggle('hidden', state.activeTab !== id);
-      });
+      document.getElementById('self-back-footer').classList.toggle('hidden', !selfRevealMode);
     }
 
     function renderOrganizerSelfSelect() {
@@ -963,13 +867,21 @@
         state.organizerSelfId = '';
       }
       sel.innerHTML = [
-        `<option value="">I am only organizing (block ALL 11 links on this browser)</option>`,
+        `<option value="">I am only organizing (block ALL player links on this browser)</option>`,
         ...active.map(m => `<option value="${m.id}">I am playing too — only allow: ${escapeHtml(m.name.trim())}</option>`)
       ].join('');
       sel.value = state.organizerSelfId || '';
     }
 
     function renderSetup() {
+      const hasDraw = Boolean(state.draw);
+      document.getElementById('setup-collapsed-bar').classList.toggle('hidden', !hasDraw || setupExpanded);
+      document.getElementById('setup-expanded-body').classList.toggle('hidden', hasDraw && !setupExpanded);
+
+      if (hasDraw) {
+        document.getElementById('setup-summary-text').textContent = `${state.draw.entries.length} Family Members Drawn`;
+      }
+
       document.getElementById('input-title').value = state.eventTitle || '';
       document.getElementById('input-budget').value = state.budget || '';
       document.getElementById('input-date').value = state.exchangeDate || '';
@@ -1015,10 +927,7 @@
     }
 
     function renderWhatsApp() {
-      const empty = document.getElementById('wa-empty');
-      const active = document.getElementById('wa-active');
-      if (!state.draw) { empty.classList.remove('hidden'); active.classList.add('hidden'); return; }
-      empty.classList.add('hidden'); active.classList.remove('hidden');
+      if (!state.draw) return;
 
       document.getElementById('input-hosted-url').value = state.hostedUrl || '';
       const entries = state.draw.entries;
@@ -1029,9 +938,9 @@
 
       const guardBanner = document.getElementById('guard-status-banner');
       if (state.draw.allowedName) {
-        guardBanner.innerHTML = `🛡️ <strong>Browser Guard Active:</strong> Only <strong>${escapeHtml(state.draw.allowedName)}</strong> can unwrap their match on this browser. All other 10 links are blocked here.`;
+        guardBanner.innerHTML = `🛡️ <strong>Browser Guard Active:</strong> Only <strong>${escapeHtml(state.draw.allowedName)}</strong> can unwrap their match on this browser. All other players' links are blocked here.`;
       } else {
-        guardBanner.innerHTML = `🛡️ <strong>Browser Guard Active:</strong> All 11 links are blocked from opening on this browser—send each person's WhatsApp link so they unwrap it on their own phone.`;
+        guardBanner.innerHTML = `🛡️ <strong>Browser Guard Active:</strong> All player links are blocked from opening on this browser—send each person's WhatsApp link so they unwrap it on their own phone.`;
       }
 
       document.getElementById('link-wa-group-intro').href = `https://wa.me/?text=${encodeURIComponent(buildGroupKickoffMessage())}`;
@@ -1066,18 +975,14 @@
       }).join('');
     }
 
-    function showDecodedResult(raw, requireTapCurtain = false) {
-      const err = document.getElementById('decode-error');
-      const res = document.getElementById('decode-result');
-      const form = document.getElementById('unwrap-form');
-      err.classList.add('hidden');
-      res.classList.add('hidden');
+    function showLinkReveal(raw, requireTapCurtain = true) {
+      renderHeader();
+      const box = document.getElementById('reveal-content');
       try {
         const data = decodeSecretCode(raw);
         const blockedRule = isBlockedByOrganizerGuard(data);
         if (blockedRule) {
-          form.classList.add('hidden');
-          res.innerHTML = `
+          box.innerHTML = `
             <div class="gift-stage">
               <div style="font-size:2.8rem;">🛡️</div>
               <span class="badge badge-crimson">Organizer Browser Guard</span>
@@ -1086,13 +991,11 @@
               <p class="tiny">Send this link to ${escapeHtml(data.g)} on WhatsApp so they can open it on their own phone.</p>
             </div>
           `;
-          res.classList.remove('hidden');
           return;
         }
 
         if (requireTapCurtain) {
-          form.classList.add('hidden');
-          res.innerHTML = `
+          box.innerHTML = `
             <div class="gift-stage">
               <span class="badge badge-gold">${escapeHtml(data.t || 'Family Chrisma')}</span>
               <h2 style="font-size:1.35rem;">🎄 Merry Christmas, ${escapeHtml(data.g)}!</h2>
@@ -1101,15 +1004,13 @@
               <span class="tiny" style="font-weight:600;">👆 Tap the gift box to open</span>
             </div>
           `;
-          res.classList.remove('hidden');
           document.getElementById('btn-tap-unwrap-link').addEventListener('click', () => {
-            showDecodedResult(raw, false);
+            showLinkReveal(raw, false);
           });
           return;
         }
 
-        form.classList.add('hidden');
-        res.innerHTML = `
+        box.innerHTML = `
           <div><span class="animate-gift">🎁</span></div>
           <div class="tiny">${escapeHtml(data.t || 'Family Chrisma')}</div>
           <p style="font-size:0.95rem;"><strong>${escapeHtml(data.g)}</strong>, you are the secret Chrisma for:</p>
@@ -1121,12 +1022,13 @@
           </div>
           <p class="tiny" style="margin-top:4px;">🤫 Keep it a secret until gift exchange day!</p>
         `;
-        res.classList.remove('hidden');
         launchConfetti();
       } catch (_) {
-        form.classList.remove('hidden');
-        err.textContent = 'Could not read that code. Make sure you opened the full link or pasted the complete CHRISMA-... code.';
-        err.classList.remove('hidden');
+        box.innerHTML = `
+          <div class="alert-error">
+            This gift link appears incomplete or invalid. Ask the organizer to resend your private WhatsApp link.
+          </div>
+        `;
       }
     }
 
@@ -1137,14 +1039,25 @@
     }
 
     // Events
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    document.getElementById('btn-expand-setup').addEventListener('click', () => {
+      setupExpanded = true;
+      renderSetup();
     });
 
     document.getElementById('btn-host-own-game').addEventListener('click', () => {
       if (history.replaceState) history.replaceState(null, '', location.pathname);
       else location.hash = '';
-      switchTab('setup');
+      guestLinkMode = false;
+      selfRevealMode = false;
+      setupExpanded = true;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('btn-back-to-list').addEventListener('click', () => {
+      selfRevealMode = false;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     document.getElementById('input-title').addEventListener('input', e => { state.eventTitle = e.target.value; saveState(); renderHeader(); });
@@ -1161,13 +1074,6 @@
       });
     });
 
-    document.getElementById('btn-sample-names').addEventListener('click', () => {
-      state.members = SAMPLE_11_NAMES.map(name => ({ id: uid(), name, hint: '', excludeIds: [] }));
-      expandedExclusionsId = null;
-      saveState();
-      render();
-    });
-
     document.getElementById('btn-open-paste').addEventListener('click', () => {
       document.getElementById('paste-box').classList.remove('hidden');
       document.getElementById('paste-textarea').focus();
@@ -1177,7 +1083,7 @@
       const names = document.getElementById('paste-textarea').value.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
       if (!names.length) return;
       state.members = names.map(name => ({ id: uid(), name, hint: '', excludeIds: [] }));
-      while (state.members.length < 11) state.members.push({ id: uid(), name: '', hint: '', excludeIds: [] });
+      while (state.members.length < 3) state.members.push({ id: uid(), name: '', hint: '', excludeIds: [] });
       document.getElementById('paste-box').classList.add('hidden');
       document.getElementById('paste-textarea').value = '';
       expandedExclusionsId = null;
@@ -1190,8 +1096,13 @@
       saveState();
       render();
     });
-    document.getElementById('btn-reset-11').addEventListener('click', () => {
-      state.members = createDefaultMembers(11);
+    document.getElementById('btn-add-five').addEventListener('click', () => {
+      for (let i = 0; i < 5; i++) state.members.push({ id: uid(), name: '', hint: '', excludeIds: [] });
+      saveState();
+      render();
+    });
+    document.getElementById('btn-reset-default').addEventListener('click', () => {
+      state.members = createDefaultMembers(10);
       expandedExclusionsId = null;
       saveState();
       render();
@@ -1293,11 +1204,6 @@
         err.textContent = 'Two family members have the exact same name. Add an initial or nickname!';
         err.classList.remove('hidden'); return;
       }
-      const blankCount = state.members.length - active.length;
-      if (blankCount > 0 && state.members.length === 11) {
-        err.textContent = `You filled ${active.length} of 11 slots (${blankCount} blank). Fill all 11 names or remove empty rows with ✕.`;
-        err.classList.remove('hidden'); return;
-      }
 
       const snapshot = active.map(m => ({
         id: m.id, name: m.name.trim(), hint: m.hint.trim(),
@@ -1310,10 +1216,11 @@
       }
 
       state.draw = { createdAt: Date.now(), drawId: result.drawId, allowedName: result.allowedName, snapshot, entries: result.entries };
-      state.activeTab = 'whatsapp';
+      setupExpanded = false;
       saveState();
       render();
       launchConfetti();
+      document.getElementById('section-whatsapp').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     document.getElementById('input-hosted-url').addEventListener('input', e => {
@@ -1353,11 +1260,9 @@
         const id = selfBtn.getAttribute('data-open-self');
         const entry = state.draw.entries.find(x => x.id === id);
         if (!entry) return;
-        state.activeTab = 'code';
-        saveState();
-        render();
-        document.getElementById('decode-input').value = entry.code;
-        showDecodedResult(entry.code, true);
+        selfRevealMode = true;
+        showLinkReveal(entry.code, true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     });
 
@@ -1375,7 +1280,7 @@
 
     document.getElementById('btn-wa-reset').addEventListener('click', () => {
       state.draw = null;
-      state.activeTab = 'setup';
+      setupExpanded = true;
       saveState();
       render();
     });
@@ -1384,20 +1289,15 @@
       document.getElementById('copy-fallback-modal').classList.add('hidden');
     });
 
-    document.getElementById('btn-decode-code').addEventListener('click', () => {
-      showDecodedResult(document.getElementById('decode-input').value, false);
-    });
-
     function checkHashCode() {
       const hash = location.hash || '';
       const match = hash.match(/code=([^&]+)/);
       if (match) {
         const code = decodeURIComponent(match[1]);
         guestLinkMode = true;
-        state.activeTab = 'code';
+        selfRevealMode = false;
         render();
-        document.getElementById('decode-input').value = code;
-        showDecodedResult(code, true);
+        showLinkReveal(code, true);
         return true;
       }
       return false;
