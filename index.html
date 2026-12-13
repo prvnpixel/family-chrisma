@@ -3,40 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Family Chrisma — Blind 11-Player Secret Gift Game</title>
+  <title>Family Chrisma — 11-Player Secret Gift Game</title>
   <meta name="description" content="Tap your private link to unwrap your secret Family Chrisma match!" />
   <meta property="og:title" content="🎄 Family Chrisma — Secret Gift Game" />
   <meta property="og:description" content="Tap your private link to see who you're gifting this Christmas!" />
   <meta property="og:type" content="website" />
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --soft: #f1f5f9;
-      --primary: #0f172a;
+      --bg: #faf6f0;
+      --bg-grad: radial-gradient(circle at top right, rgba(220, 38, 38, 0.08), transparent 45%),
+                 radial-gradient(circle at bottom left, rgba(5, 150, 105, 0.09), transparent 50%);
+      --card: rgba(255, 255, 255, 0.94);
+      --card-solid: #ffffff;
+      --text: #1c1917;
+      --muted: #6b645c;
+      --border: #e8dfd3;
+      --soft: #f3ece1;
+      --primary: #14532d;
       --primary-fg: #ffffff;
-      --rose: #e11d48;
-      --rose-hover: #be123c;
-      --emerald: #059669;
-      --emerald-hover: #047857;
+      --crimson: #be123c;
+      --crimson-hover: #9f1239;
+      --pine: #047857;
+      --pine-hover: #065f46;
+      --gold: #d97706;
       --whatsapp: #16a34a;
       --whatsapp-hover: #15803d;
-      --amber: #d97706;
+      --shadow: 0 8px 28px -8px rgba(41, 25, 10, 0.09);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0b1120;
-        --card: #111827;
-        --text: #f1f5f9;
-        --muted: #94a3b8;
-        --border: #1e293b;
-        --soft: #1e293b;
-        --primary: #f8fafc;
-        --primary-fg: #0f172a;
+        --bg: #071612;
+        --bg-grad: radial-gradient(circle at top right, rgba(190, 18, 60, 0.16), transparent 45%),
+                   radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.14), transparent 50%);
+        --card: rgba(14, 34, 28, 0.92);
+        --card-solid: #0e221c;
+        --text: #f5f0e8;
+        --muted: #a3b3ac;
+        --border: #1d3c32;
+        --soft: #132d25;
+        --primary: #f59e0b;
+        --primary-fg: #1c1917;
+        --shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
       }
     }
 
@@ -44,120 +52,255 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.5;
+      min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
 
-    .container { max-width: 920px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
-    .inner-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    #snow-canvas, #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+    #snow-canvas { z-index: 1; }
+    #confetti-canvas { z-index: 60; }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .inner-box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    /* Festive Twinkling Light Garland */
+    .garland {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 10px 12px;
+      margin-bottom: 4px;
+      border-bottom: 1px dashed var(--border);
+      overflow: hidden;
+    }
+    .bulb {
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 55% 55%;
+      display: inline-block;
+      animation: twinkle 2.2s ease-in-out infinite;
+    }
+    .bulb.r { background: #ef4444; box-shadow: 0 0 8px rgba(239, 68, 68, 0.65); animation-delay: 0s; }
+    .bulb.g { background: #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.65); animation-delay: 0.6s; }
+    .bulb.y { background: #f59e0b; box-shadow: 0 0 8px rgba(245, 158, 11, 0.65); animation-delay: 1.2s; }
+    .bulb.b { background: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.6); animation-delay: 1.7s; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+
     .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
 
-    h1 { margin: 0; font-size: 1.2rem; font-weight: 800; }
-    h2 { margin: 0; font-size: 1rem; font-weight: 700; }
-    h3 { margin: 0; font-size: 0.95rem; font-weight: 700; }
+    h1 { margin: 0; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; }
+    h2 { margin: 0; font-size: 1.02rem; font-weight: 700; }
+    h3 { margin: 0; font-size: 0.94rem; font-weight: 700; }
     p { margin: 0; }
-    .muted { color: var(--muted); font-size: 0.84rem; }
-    .tiny { color: var(--muted); font-size: 0.76rem; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    .tiny { color: var(--muted); font-size: 0.77rem; }
 
     input[type="text"], input[type="url"], textarea, select {
       width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--card-solid);
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-family: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
-    input:focus, textarea:focus, select:focus { outline: 2px solid var(--emerald); border-color: transparent; }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--pine);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
 
     button, .btn-link {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 13px;
-      border-radius: 10px;
+      padding: 9px 14px;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      background: var(--soft);
+      background: var(--card-solid);
       color: var(--text);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
       font-family: inherit;
-      transition: opacity 0.15s, background 0.15s, transform 0.1s;
+      transition: transform 0.12s, background 0.15s, opacity 0.15s, border-color 0.15s;
     }
-    button:hover, .btn-link:hover { opacity: 0.9; }
-    button:active { transform: scale(0.98); }
+    button:hover, .btn-link:hover { opacity: 0.92; border-color: var(--muted); }
+    button:active, .btn-link:active { transform: scale(0.97); }
 
     .btn-primary { background: var(--primary); color: var(--primary-fg); border-color: transparent; }
-    .btn-emerald { background: var(--emerald); color: #fff; border-color: transparent; }
-    .btn-emerald:hover { background: var(--emerald-hover); }
-    .btn-rose { background: var(--rose); color: #fff; border-color: transparent; }
-    .btn-rose:hover { background: var(--rose-hover); }
-    .btn-whatsapp { background: var(--whatsapp); color: #fff; border-color: transparent; }
-    .btn-whatsapp:hover { background: var(--whatsapp-hover); }
+    .btn-pine { background: linear-gradient(135deg, #059669, #047857); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(4, 120, 87, 0.25); }
+    .btn-crimson { background: linear-gradient(135deg, #e11d48, #be123c); color: #fff; border-color: transparent; box-shadow: 0 4px 14px rgba(190, 18, 60, 0.28); }
+    .btn-whatsapp { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.24); }
     .btn-danger-soft { background: rgba(225, 29, 72, 0.12); color: #e11d48; border-color: rgba(225, 29, 72, 0.3); }
-    .btn-amber-soft { background: rgba(217, 119, 6, 0.12); color: #d97706; border-color: rgba(217, 119, 6, 0.3); }
+    .btn-gold-soft { background: rgba(217, 119, 6, 0.12); color: #d97706; border-color: rgba(217, 119, 6, 0.35); }
 
-    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--border); }
-    .tab-btn { white-space: nowrap; padding: 8px 14px; border-radius: 10px; background: transparent; }
-    .tab-btn.active { background: var(--primary); color: var(--primary-fg); border-color: transparent; }
+    .chip-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: var(--soft);
+      border: 1px solid var(--border);
+    }
+
+    /* Guided Stepper Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .tab-btn {
+      white-space: nowrap;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: var(--soft);
+      border-color: var(--border);
+      color: var(--muted);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #be123c, #9f1239);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(190, 18, 60, 0.25);
+    }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 3px 10px;
+      gap: 4px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 600;
       border: 1px solid var(--border);
       background: var(--soft);
     }
-    .badge-emerald { background: rgba(5, 150, 105, 0.14); color: #10b981; border-color: rgba(16, 185, 129, 0.3); }
-    .badge-amber { background: rgba(217, 119, 6, 0.14); color: #f59e0b; border-color: rgba(245, 158, 11, 0.3); }
+    .badge-pine { background: rgba(5, 150, 105, 0.14); color: #10b981; border-color: rgba(16, 185, 129, 0.32); }
+    .badge-crimson { background: rgba(225, 29, 72, 0.13); color: #f43f5e; border-color: rgba(244, 63, 94, 0.32); }
+    .badge-gold { background: rgba(245, 158, 11, 0.14); color: #d97706; border-color: rgba(245, 158, 11, 0.35); }
 
-    .progress-track { width: 100%; height: 10px; border-radius: 999px; background: var(--soft); overflow: hidden; }
-    .progress-fill { height: 100%; background: #10b981; transition: width 0.3s ease; }
+    .progress-track { width: 100%; height: 11px; border-radius: 999px; background: var(--soft); border: 1px solid var(--border); overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #f59e0b); transition: width 0.35s ease; border-radius: 999px; }
 
     .member-row { display: flex; flex-direction: column; gap: 8px; }
     .member-inputs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .member-num {
-      width: 26px; height: 26px; border-radius: 999px;
-      background: var(--soft); font-size: 0.76rem; font-weight: 700;
+      width: 28px; height: 28px; border-radius: 999px;
+      background: linear-gradient(135deg, rgba(190, 18, 60, 0.15), rgba(5, 150, 105, 0.15));
+      border: 1px solid var(--border);
+      font-size: 0.78rem; font-weight: 700;
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
 
+    /* Interactive Gift Box Curtain */
+    .gift-stage {
+      padding: 26px 18px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(190, 18, 60, 0.08), rgba(245, 158, 11, 0.08));
+      border: 1.5px dashed rgba(217, 119, 6, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .gift-box-btn {
+      width: 116px;
+      height: 116px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      border: 3px solid #fbbf24;
+      color: #fff;
+      font-size: 3.4rem;
+      box-shadow: 0 14px 30px rgba(190, 18, 60, 0.35);
+      animation: floatGift 2.4s ease-in-out infinite;
+    }
+    .gift-box-btn:hover { transform: scale(1.06); }
+
     .reveal-box {
-      padding: 18px;
-      border-radius: 14px;
-      background: rgba(16, 185, 129, 0.13);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 20px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(245, 158, 11, 0.12));
+      border: 2px solid rgba(16, 185, 129, 0.45);
       text-align: center;
     }
-    .reveal-name { font-size: 1.75rem; font-weight: 800; color: #10b981; }
+    .reveal-name { font-size: 1.85rem; font-weight: 800; color: #10b981; letter-spacing: -0.01em; }
 
     .alert-error {
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-radius: 12px;
       background: rgba(225, 29, 72, 0.12);
       border: 1px solid rgba(225, 29, 72, 0.3);
       color: #f43f5e;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
     }
-    .blind-banner {
+
+    .guard-banner {
       padding: 12px 14px;
-      border-radius: 12px;
+      border-radius: 14px;
       background: rgba(5, 150, 105, 0.1);
       border: 1px solid rgba(16, 185, 129, 0.3);
-      font-size: 0.83rem;
+      font-size: 0.84rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.2s ease-out;
     }
 
     .modal-backdrop {
@@ -168,50 +311,62 @@
       padding: 16px;
     }
     .modal-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; max-width: 420px; width: 100%;
+      background: var(--card-solid); border: 1px solid var(--border);
+      border-radius: 20px; max-width: 420px; width: 100%;
       padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
-      text-align: center;
       display: flex; flex-direction: column; gap: 14px;
     }
 
-    #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
     .hidden { display: none !important; }
-    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .stack { display: flex; flex-direction: column; gap: 14px; }
     .stack-sm { display: flex; flex-direction: column; gap: 6px; }
     .full { width: 100%; }
 
     @keyframes floatGift {
       0%, 100% { transform: translateY(0px) rotate(-2deg); }
-      50% { transform: translateY(-6px) rotate(2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
     }
-    .animate-gift { animation: floatGift 2.5s ease-in-out infinite; display: inline-block; font-size: 3rem; }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.93); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .animate-gift { animation: floatGift 2.5s ease-in-out infinite; display: inline-block; font-size: 3.2rem; }
+    .animate-pop { animation: popIn 0.25s ease-out forwards; }
   </style>
 </head>
 <body>
+  <canvas id="snow-canvas"></canvas>
   <canvas id="confetti-canvas"></canvas>
 
   <div class="container">
-    <!-- Header -->
-    <header class="card">
+    <!-- Hero Header -->
+    <header class="card" id="main-header">
+      <div class="garland" aria-hidden="true">
+        <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span>
+        <span class="bulb r"></span><span class="bulb b"></span><span class="bulb g"></span>
+        <span class="bulb y"></span><span class="bulb r"></span><span class="bulb g"></span>
+        <span class="bulb y"></span><span class="bulb b"></span><span class="bulb r"></span>
+        <span class="bulb g"></span><span class="bulb y"></span>
+      </div>
+
       <div class="row-between">
-        <div class="row">
-          <div style="width:44px;height:44px;border-radius:12px;background:rgba(225,29,72,0.14);border:1px solid rgba(225,29,72,0.3);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🎄</div>
+        <div class="row" style="gap:12px;">
+          <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,rgba(190,18,60,0.18),rgba(5,150,105,0.18));border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.7rem;">🎄</div>
           <div>
-            <h1 id="header-title">Family Chrisma Draw</h1>
-            <p class="muted">Blind 11-Player Gift Draw — even the organizer cannot see matches</p>
+            <h1 id="header-title">Family Christmas 2026</h1>
+            <p class="muted" id="header-subtitle">11-Player Secret Chrisma Draw via WhatsApp</p>
           </div>
         </div>
-        <div class="row">
-          <span class="badge badge-emerald" id="badge-count">0 / 11 Named</span>
-          <span class="badge" id="badge-status">Blind Mode 🔒</span>
+        <div class="row" id="header-badges">
+          <span class="badge badge-pine" id="badge-count">0 / 11 Named</span>
+          <span class="badge badge-gold" id="badge-status">Blind Mode 🔒</span>
         </div>
       </div>
 
-      <nav class="tabs" aria-label="Game Navigation">
-        <button type="button" class="tab-btn" data-tab="setup">1. Setup (11)</button>
-        <button type="button" class="tab-btn" data-tab="whatsapp">2. Blind WhatsApp Links</button>
-        <button type="button" class="tab-btn" data-tab="code">3. Unwrap My Match</button>
+      <nav class="tabs" id="main-tabs" aria-label="Game Navigation">
+        <button type="button" class="tab-btn" data-tab="setup">1. Family List (11)</button>
+        <button type="button" class="tab-btn" data-tab="whatsapp">2. Send on WhatsApp</button>
+        <button type="button" class="tab-btn" data-tab="code">3. Unwrap Gift</button>
       </nav>
     </header>
 
@@ -219,10 +374,10 @@
     <section id="tab-setup" class="stack">
       <div class="card stack">
         <div class="row-between">
-          <h2>1. Event Details</h2>
+          <h2>🎅 1. Event &amp; Holiday Rules</h2>
           <div class="row">
             <button type="button" id="btn-sample-names">✨ Fill 11 Sample Names</button>
-            <button type="button" id="btn-open-paste">📋 Paste Name List</button>
+            <button type="button" id="btn-open-paste">📋 Paste List</button>
           </div>
         </div>
 
@@ -231,48 +386,54 @@
             <span class="tiny">Event Title</span>
             <input id="input-title" type="text" placeholder="Family Christmas 2026" />
           </label>
-          <label class="stack-sm">
-            <span class="tiny">Gift Budget</span>
+          <div class="stack-sm">
+            <span class="tiny">Gift Budget (optional)</span>
             <input id="input-budget" type="text" placeholder="e.g. ₹500 or $25" />
-          </label>
+            <div class="row" style="gap:5px;">
+              <button type="button" class="chip-btn" data-budget-preset="₹500">₹500</button>
+              <button type="button" class="chip-btn" data-budget-preset="₹1,000">₹1,000</button>
+              <button type="button" class="chip-btn" data-budget-preset="$20">$20</button>
+              <button type="button" class="chip-btn" data-budget-preset="$50">$50</button>
+            </div>
+          </div>
           <label class="stack-sm">
-            <span class="tiny">Exchange Date</span>
+            <span class="tiny">Gift Exchange Date</span>
             <input id="input-date" type="text" placeholder="e.g. Dec 25, 7 PM" />
           </label>
         </div>
 
         <div class="inner-box stack-sm">
           <label class="stack-sm">
-            <span class="tiny"><strong>🛡️ Organizer Browser Guard</strong> (blocks opening other players' links on this browser)</span>
+            <span class="tiny"><strong>🛡️ Organizer Browser Guard</strong> — stops you from accidentally opening other players' WhatsApp links on this browser:</span>
             <select id="select-organizer-self"></select>
           </label>
         </div>
 
-        <div class="row-between" style="padding-top:10px;border-top:1px solid var(--border);">
+        <div class="row-between" style="padding-top:8px;border-top:1px solid var(--border);">
           <label class="row" style="cursor:pointer;font-size:0.84rem;">
             <input id="input-symmetric" type="checkbox" checked />
             <span>Symmetric exclusions (if A can't draw B, B can't draw A)</span>
           </label>
-          <span class="tiny">🔒 Blind mode: matches are scrambled immediately so nobody can peek</span>
+          <span class="tiny">🔒 Matches scramble immediately with zero answer key</span>
         </div>
       </div>
 
-      <div id="paste-box" class="card stack hidden">
+      <div id="paste-box" class="card stack hidden animate-pop">
         <div class="row-between">
-          <h3>Paste Family Names (one per line or comma-separated)</h3>
+          <h3>📋 Paste Family Names (one per line or comma-separated)</h3>
           <button type="button" id="btn-close-paste">Close ✕</button>
         </div>
-        <textarea id="paste-textarea" rows="4" placeholder="Mom&#10;Dad&#10;Alex&#10;Priya..."></textarea>
+        <textarea id="paste-textarea" rows="4" placeholder="Grandpa Joe&#10;Grandma Mary&#10;Mom&#10;Dad..."></textarea>
         <div class="row" style="justify-content:flex-end;">
-          <button type="button" id="btn-apply-paste" class="btn-primary">Apply Names</button>
+          <button type="button" id="btn-apply-paste" class="btn-pine">Apply Names</button>
         </div>
       </div>
 
       <div class="card stack">
         <div class="row-between">
           <div>
-            <h2>2. Family Members (<span id="named-counter">0</span> / <span id="total-counter">11</span>)</h2>
-            <p class="tiny">Enter all 11 names, optional gift hints, and any "Cannot Draw" rules (e.g. couples).</p>
+            <h2>🎁 2. Family Members (<span id="named-counter">0</span> / <span id="total-counter">11</span> ready)</h2>
+            <p class="tiny">Add everyone's name, an optional gift hint, and optional "Cannot Draw" rules for couples.</p>
           </div>
           <div class="row">
             <button type="button" id="btn-add-member">+ Add Slot</button>
@@ -283,58 +444,52 @@
         <div id="members-list" class="stack"></div>
         <div id="setup-error" class="alert-error hidden"></div>
 
-        <div class="inner-box stack-sm">
-          <label class="stack-sm">
-            <span class="tiny"><strong>🛡️ Organizer Browser Guard</strong> (blocks opening other players' links on this browser)</span>
-            <select id="select-organizer-self"></select>
-          </label>
-        </div>
-
-        <div class="row-between" style="padding-top:10px;border-top:1px solid var(--border);">
-          <p class="tiny">Creates 11 scrambled private links. No answer key is kept anywhere.</p>
-          <button type="button" id="btn-generate-draw" class="btn-emerald" style="padding:11px 18px;font-size:0.9rem;">
-            🎲 Draw Blind Matches
+        <div class="row-between" style="padding-top:12px;border-top:1px solid var(--border);">
+          <p class="tiny">Every family member gets 1 random person to gift, never themselves.</p>
+          <button type="button" id="btn-generate-draw" class="btn-crimson" style="padding:12px 20px;font-size:0.92rem;">
+            🎄 Draw Secret Chrisma Matches
           </button>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: BLIND WHATSAPP SHARING -->
+    <!-- TAB 2: WHATSAPP LINKS -->
     <section id="tab-whatsapp" class="stack hidden">
-      <div id="wa-empty" class="card stack hidden" style="text-align:center;padding:34px 16px;">
-        <div style="font-size:2.5rem;">🔒</div>
-        <h2>Draw Blind Matches First</h2>
-        <p class="muted">Enter your 11 family members in Setup and click "Draw Blind Matches".</p>
-        <div><button type="button" class="btn-primary" onclick="switchTab('setup')">Go to Setup</button></div>
+      <div id="wa-empty" class="card stack hidden" style="text-align:center;padding:38px 16px;">
+        <div style="font-size:2.8rem;">🎁</div>
+        <h2>No Chrisma Draw Created Yet</h2>
+        <p class="muted">Enter your 11 family members in Family List and click "Draw Secret Chrisma Matches".</p>
+        <div><button type="button" class="btn-crimson" onclick="switchTab('setup')">Go to Family List</button></div>
       </div>
 
       <div id="wa-active" class="stack">
         <div class="card stack">
           <div class="row-between">
             <div>
-              <h2>🔒 Blind WhatsApp Links (Zero Organizer Spoilers)</h2>
-              <p class="muted">Every link below is scrambled. Even you cannot see who anyone got!</p>
+              <h2>📲 Send Private WhatsApp Links</h2>
+              <p class="muted">Every link is scrambled. Even you cannot view someone else's match on this browser!</p>
             </div>
-            <span class="badge badge-emerald" id="wa-sent-counter">0 / 11 Sent</span>
+            <span class="badge badge-pine" id="wa-sent-counter">0 / 11 Sent</span>
           </div>
 
           <div class="progress-track"><div class="progress-fill" id="wa-progress-bar" style="width:0%"></div></div>
-
-          <div class="blind-banner">
-            <strong>How you (the organizer) get your own match:</strong> Tap <strong>📲 Send on WhatsApp</strong> on your own name and send it to your own WhatsApp chat ("Message Yourself"), then tap your link there! That way all 11 players stay 100% blind.
+          <div id="wa-done-banner" class="hidden guard-banner" style="text-align:center;font-weight:600;">
+            🎉 Ho Ho Ho! All family members have been sent their secret Chrisma link!
           </div>
+
+          <div class="guard-banner" id="guard-status-banner"></div>
 
           <div id="wa-url-box" class="inner-box stack-sm">
             <label class="stack-sm">
-              <span class="tiny"><strong>Hosted Game URL</strong> (auto-filled on GitHub Pages):</span>
+              <span class="tiny"><strong>Hosted Game Link</strong> (auto-filled when hosted on GitHub Pages):</span>
               <input id="input-hosted-url" type="url" placeholder="https://<username>.github.io/<repo>/" />
             </label>
           </div>
 
           <div class="inner-box row-between">
             <div>
-              <div style="font-weight:700;font-size:0.84rem;">Step A: Post Rules in Your Family WhatsApp Group</div>
-              <div class="tiny">Shares the budget &amp; exchange date with the group (no matches).</div>
+              <div style="font-weight:700;font-size:0.86rem;">📢 Post Rules in Your Family WhatsApp Group</div>
+              <div class="tiny">Shares the budget &amp; exchange date with everyone (zero spoilers).</div>
             </div>
             <div class="row">
               <button type="button" id="btn-copy-group-intro">📋 Copy Group Message</button>
@@ -346,35 +501,39 @@
         <div id="wa-list" class="grid-2"></div>
 
         <div class="card row-between">
-          <span class="tiny">Need a fresh random draw?</span>
+          <span class="tiny">Want a new random draw or need to edit a name?</span>
           <div class="row">
-            <button type="button" id="btn-wa-reshuffle" class="btn-amber-soft">🎲 Redraw Blind Matches</button>
-            <button type="button" id="btn-wa-reset" class="btn-danger-soft">Edit Setup</button>
+            <button type="button" id="btn-wa-reshuffle" class="btn-gold-soft">🎲 Redraw Everyone</button>
+            <button type="button" id="btn-wa-reset" class="btn-danger-soft">Edit Family List</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: UNWRAP MY MATCH (LANDING SCREEN FOR LINKS & CODES) -->
+    <!-- TAB 3: UNWRAP GIFT (GUEST LINK LANDING & CODE DECODER) -->
     <section id="tab-code" class="stack hidden">
-      <div class="card stack" style="max-width:540px;margin:0 auto;width:100%;">
+      <div class="card stack animate-pop" style="max-width:540px;margin:0 auto;width:100%;">
         <div id="unwrap-form" class="stack" style="text-align:center;">
-          <div style="font-size:2.4rem;">🎁</div>
+          <div style="font-size:2.6rem;">🎁</div>
           <h2>Unwrap Your Secret Chrisma</h2>
-          <p class="muted">If you opened your private WhatsApp link, tap below—or paste your <code>CHRISMA-...</code> code here.</p>
-          <textarea id="decode-input" rows="3" placeholder="Paste CHRISMA-... code here" style="font-family:monospace;font-size:0.8rem;"></textarea>
-          <button type="button" id="btn-decode-code" class="btn-emerald full" style="padding:12px;">🎁 Tap to Unwrap My Chrisma</button>
+          <p class="muted">Paste your private <code>CHRISMA-...</code> code or full WhatsApp link below to see who you're gifting!</p>
+          <textarea id="decode-input" rows="3" placeholder="Paste CHRISMA-... code or link here" style="font-family:monospace;font-size:0.8rem;"></textarea>
+          <button type="button" id="btn-decode-code" class="btn-crimson full" style="padding:13px;font-size:0.94rem;">🎁 Unwrap My Gift</button>
         </div>
 
         <div id="decode-error" class="alert-error hidden"></div>
-        <div id="decode-result" class="inner-box stack hidden" style="text-align:center;padding:20px;"></div>
+        <div id="decode-result" class="stack hidden" style="text-align:center;"></div>
+
+        <div id="guest-footer" class="hidden" style="padding-top:10px;border-top:1px dashed var(--border);text-align:center;">
+          <button type="button" id="btn-host-own-game" class="chip-btn">🎄 Want to host your own Family Chrisma? Start New Game</button>
+        </div>
       </div>
     </section>
   </div>
 
   <!-- FALLBACK MANUAL COPY MODAL -->
   <div id="copy-fallback-modal" class="modal-backdrop hidden">
-    <div class="modal-card" style="text-align:left;">
+    <div class="modal-card">
       <div class="row-between">
         <h3 id="copy-fallback-title">Copy WhatsApp Message</h3>
         <button type="button" id="btn-close-copy-fallback">Close ✕</button>
@@ -434,6 +593,7 @@
     let state = loadState();
     if (!state.hostedUrl) state.hostedUrl = detectHostedUrl();
     let expandedExclusionsId = null;
+    let guestLinkMode = false;
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
@@ -471,7 +631,20 @@
         .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    async function copyTextSafe(text, titleLabel, buttonEl, successLabel = 'Copied ✅') {
+    let toastTimer = null;
+    function showToast(msg) {
+      const existing = document.getElementById('toast-el');
+      if (existing) existing.remove();
+      if (toastTimer) clearTimeout(toastTimer);
+      const el = document.createElement('div');
+      el.id = 'toast-el';
+      el.className = 'toast';
+      el.textContent = msg;
+      document.body.appendChild(el);
+      toastTimer = setTimeout(() => el.remove(), 2200);
+    }
+
+    async function copyTextSafe(text, titleLabel, buttonEl, toastMsg = 'Copied to clipboard ✅') {
       let copied = false;
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -494,21 +667,22 @@
         } catch (_) {}
       }
 
-      if (copied && buttonEl) {
-        const orig = buttonEl.textContent;
-        buttonEl.textContent = successLabel;
-        setTimeout(() => { buttonEl.textContent = orig; }, 1400);
+      if (copied) {
+        showToast(toastMsg);
+        if (buttonEl) {
+          const orig = buttonEl.textContent;
+          buttonEl.textContent = 'Copied ✅';
+          setTimeout(() => { buttonEl.textContent = orig; }, 1400);
+        }
         return true;
       }
 
-      if (!copied) {
-        document.getElementById('copy-fallback-title').textContent = titleLabel || 'Copy WhatsApp Message';
-        const area = document.getElementById('copy-fallback-textarea');
-        area.value = text;
-        document.getElementById('copy-fallback-modal').classList.remove('hidden');
-        setTimeout(() => { area.focus(); area.select(); }, 50);
-      }
-      return copied;
+      document.getElementById('copy-fallback-title').textContent = titleLabel || 'Copy WhatsApp Message';
+      const area = document.getElementById('copy-fallback-textarea');
+      area.value = text;
+      document.getElementById('copy-fallback-modal').classList.remove('hidden');
+      setTimeout(() => { area.focus(); area.select(); }, 50);
+      return false;
     }
 
     // Crypto random + MRV backtracking derangement solver
@@ -549,15 +723,13 @@
       function backtrack(count) {
         if (++steps > 80000) return false;
         if (count === n) return true;
-        let bestGiver = null;
-        let bestCandidates = null;
+        let bestGiver = null, bestCandidates = null;
         for (const gId of ids) {
           if (assignment[gId]) continue;
           const candidates = allowed[gId].filter(rId => !usedReceivers.has(rId));
           if (candidates.length === 0) return false;
           if (!bestCandidates || candidates.length < bestCandidates.length) {
-            bestGiver = gId;
-            bestCandidates = candidates;
+            bestGiver = gId; bestCandidates = candidates;
             if (candidates.length === 1) break;
           }
         }
@@ -574,7 +746,7 @@
       return backtrack(0) ? assignment : null;
     }
 
-    // Randomized per-draw salted URL-safe Secret Code (cannot be read by humans or organizer)
+    // Randomized salted URL-safe Secret Code + backward-compatible decoder
     function toBase64Url(bytes) {
       let binary = '';
       for (const b of bytes) binary += String.fromCharCode(b);
@@ -638,21 +810,57 @@
       return legacyData;
     }
 
-    // Confetti
-    let confettiParticles = [];
-    let confettiAnimId = null;
+    // Gentle Snowfall + Confetti
+    function startSnowfall() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+      const flakes = Array.from({ length: 38 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.5 + 1.2,
+        vy: Math.random() * 0.55 + 0.25,
+        vx: (Math.random() - 0.5) * 0.35,
+        alpha: Math.random() * 0.45 + 0.2
+      }));
 
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      function drawSnow() {
+        const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        ctx.clearRect(0, 0, w, h);
+        for (const f of flakes) {
+          f.y += f.vy;
+          f.x += f.vx;
+          if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+          if (f.x > w + 5) f.x = -5;
+          if (f.x < -5) f.x = w + 5;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = isDark ? `rgba(255,255,255,${f.alpha})` : `rgba(180,155,130,${f.alpha * 0.6})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(drawSnow);
+      }
+      drawSnow();
+    }
+
+    let confettiParticles = [], confettiAnimId = null;
     function launchConfetti() {
       const canvas = document.getElementById('confetti-canvas');
       const ctx = canvas.getContext('2d');
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const colors = ['#e11d48', '#10b981', '#f59e0b', '#3b82f6', '#ec4899', '#fbbf24'];
-      confettiParticles = Array.from({ length: 80 }, () => ({
-        x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+      const colors = ['#e11d48', '#10b981', '#f59e0b', '#fbbf24', '#ef4444', '#22c55e'];
+      confettiParticles = Array.from({ length: 85 }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 160,
         y: canvas.height / 2 - 40,
-        vx: (Math.random() - 0.5) * 11,
-        vy: Math.random() * -11 - 3,
+        vx: (Math.random() - 0.5) * 12,
+        vy: Math.random() * -12 - 3,
         size: Math.random() * 7 + 4,
         color: colors[Math.floor(Math.random() * colors.length)],
         rot: Math.random() * Math.PI * 2,
@@ -682,6 +890,7 @@
     }
 
     function switchTab(tabId) {
+      guestLinkMode = false;
       state.activeTab = tabId;
       saveState();
       render();
@@ -701,7 +910,7 @@
         state.exchangeDate.trim() ? `• *Gift Exchange:* ${state.exchangeDate.trim()}` : '',
         ``,
         `📩 I'm sending each of you a private link on WhatsApp—tap yours when nobody is peeking!`,
-        `👇 Meanwhile, drop 2–3 gift hints in this group!`
+        `👇 Meanwhile, drop 2–3 gift ideas in this group!`
       ].filter(v => v !== '').join('\n');
     }
 
@@ -710,25 +919,32 @@
       const baseUrl = (state.hostedUrl || '').trim().replace(/#.*$/, '');
       if (baseUrl) {
         const deepLink = `${baseUrl}#code=${encodeURIComponent(entry.code)}`;
-        return `🎄 *${title}* 🎁\nHi *${entry.name}*! Tap your private link to unwrap your secret Chrisma match:\n\n${deepLink}`;
+        return `🎄 *${title}* 🎁\nHi *${entry.name}*! Tap your private gift link to unwrap your secret Chrisma:\n\n${deepLink}`;
       }
-      return `🎄 *${title}* 🎁\nHi *${entry.name}*! Open the Family Chrisma page -> *3. Unwrap My Match* tab and paste your secret code:\n\n${entry.code}`;
+      return `🎄 *${title}* 🎁\nHi *${entry.name}*! Open the Family Chrisma page -> *3. Unwrap Gift* and paste your secret code:\n\n${entry.code}`;
     }
 
     function renderHeader() {
-      document.getElementById('header-title').textContent = state.eventTitle.trim() || 'Family Chrisma Draw';
+      document.getElementById('header-title').textContent = state.eventTitle.trim() || 'Family Christmas 2026';
       const namedCount = getActiveMembers().length;
       document.getElementById('badge-count').textContent = state.draw
-        ? `${state.draw.entries.length} Players Drawn`
+        ? `${state.draw.entries.length} Players`
         : `${namedCount} / ${state.members.length} Named`;
 
       const statusEl = document.getElementById('badge-status');
-      if (state.draw) {
+      if (guestLinkMode) {
+        statusEl.textContent = 'Private Reveal 🎁';
+      } else if (state.draw) {
         const sentCount = state.draw.entries.filter(e => e.waSent).length;
         statusEl.textContent = `${sentCount} / ${state.draw.entries.length} Sent 🔒`;
       } else {
         statusEl.textContent = 'Blind Mode 🔒';
       }
+
+      // Clean distraction-free view for guests opening a WhatsApp link
+      document.getElementById('main-tabs').classList.toggle('hidden', guestLinkMode);
+      document.getElementById('header-badges').classList.toggle('hidden', guestLinkMode);
+      document.getElementById('guest-footer').classList.toggle('hidden', !guestLinkMode);
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-tab') === state.activeTab);
@@ -773,12 +989,12 @@
               <span class="member-num">${idx + 1}</span>
               <input type="text" data-member-name="${m.id}" value="${escapeHtml(m.name)}" placeholder="Family Member ${idx + 1}" style="flex:1 1 160px;" />
               <input type="text" data-member-hint="${m.id}" value="${escapeHtml(m.hint)}" placeholder="Optional gift hint" style="flex:1 1 180px;" />
-              <button type="button" data-toggle-exclusions="${m.id}" class="${exCount > 0 ? 'btn-amber-soft' : ''}">🚫 Rules ${exCount > 0 ? `(${exCount})` : ''}</button>
+              <button type="button" data-toggle-exclusions="${m.id}" class="${exCount > 0 ? 'btn-gold-soft' : ''}">🚫 Rules ${exCount > 0 ? `(${exCount})` : ''}</button>
               ${state.members.length > 3 ? `<button type="button" data-remove-member="${m.id}" title="Remove">✕</button>` : ''}
             </div>
             ${isExpanded ? `
-              <div class="stack-sm" style="padding-top:8px;border-top:1px solid var(--border);">
-                <div class="tiny">Cannot draw:</div>
+              <div class="stack-sm" style="padding-top:8px;border-top:1px dashed var(--border);">
+                <div class="tiny">Tap anyone <strong>${escapeHtml(m.name.trim() || `Member ${idx + 1}`)}</strong> should NOT draw:</div>
                 <div class="row">
                   ${others.map(o => {
                     const checked = (m.excludeIds || []).includes(o.id);
@@ -809,6 +1025,14 @@
       const sentCount = entries.filter(e => e.waSent).length;
       document.getElementById('wa-sent-counter').textContent = `${sentCount} / ${entries.length} Sent`;
       document.getElementById('wa-progress-bar').style.width = `${Math.round((sentCount / entries.length) * 100)}%`;
+      document.getElementById('wa-done-banner').classList.toggle('hidden', sentCount < entries.length);
+
+      const guardBanner = document.getElementById('guard-status-banner');
+      if (state.draw.allowedName) {
+        guardBanner.innerHTML = `🛡️ <strong>Browser Guard Active:</strong> Only <strong>${escapeHtml(state.draw.allowedName)}</strong> can unwrap their match on this browser. All other 10 links are blocked here.`;
+      } else {
+        guardBanner.innerHTML = `🛡️ <strong>Browser Guard Active:</strong> All 11 links are blocked from opening on this browser—send each person's WhatsApp link so they unwrap it on their own phone.`;
+      }
 
       document.getElementById('link-wa-group-intro').href = `https://wa.me/?text=${encodeURIComponent(buildGroupKickoffMessage())}`;
 
@@ -817,23 +1041,26 @@
         const waHref = `https://wa.me/?text=${encodeURIComponent(msg)}`;
         const isSelf = state.draw.allowedName && state.draw.allowedName === entry.name;
         return `
-          <div class="card stack-sm" style="${entry.waSent ? 'border-color:rgba(16,185,129,0.45);' : ''}">
+          <div class="card stack-sm" style="${entry.waSent ? 'border-color:rgba(16,185,129,0.5);' : ''}">
             <div class="row-between">
               <div>
-                <div class="tiny">Member ${idx + 1}</div>
-                <div style="font-weight:700;font-size:1rem;">${escapeHtml(entry.name)} ${isSelf ? '<span class="badge badge-emerald" style="margin-left:4px;">You 👤</span>' : ''}</div>
+                <div class="tiny">Player ${idx + 1}</div>
+                <div class="row" style="gap:6px;">
+                  <span style="font-weight:800;font-size:1.03rem;">${escapeHtml(entry.name)}</span>
+                  ${isSelf ? '<span class="badge badge-pine">You 👤</span>' : ''}
+                </div>
               </div>
-              <button type="button" data-toggle-sent="${entry.id}" class="${entry.waSent ? 'badge badge-emerald' : 'badge'}" style="cursor:pointer;">
-                ${entry.waSent ? 'Sent ✅' : 'Pending'}
+              <button type="button" data-toggle-sent="${entry.id}" class="${entry.waSent ? 'badge badge-pine' : 'badge'}" style="cursor:pointer;">
+                ${entry.waSent ? 'Sent ✅' : 'Pending 🎁'}
               </button>
             </div>
             <div class="row" style="margin-top:4px;">
-              <a href="${waHref}" target="_blank" rel="noopener noreferrer" data-wa-send="${entry.id}" class="btn-link btn-whatsapp" style="flex:1;">
-                📲 Send on WhatsApp
+              <a href="${waHref}" target="_blank" rel="noopener noreferrer" data-wa-send="${entry.id}" class="btn-link btn-whatsapp" style="flex:1;padding:10px;">
+                📲 WhatsApp
               </a>
-              <button type="button" data-wa-copy="${entry.id}">📋 Copy Link</button>
+              <button type="button" data-wa-copy="${entry.id}" style="padding:10px 12px;">📋 Copy Link</button>
             </div>
-            ${isSelf ? `<button type="button" data-open-self="${entry.id}" class="btn-primary full" style="margin-top:2px;">🎁 Open My Own Match</button>` : ''}
+            ${isSelf ? `<button type="button" data-open-self="${entry.id}" class="btn-crimson full" style="margin-top:2px;">🎁 Open My Own Match</button>` : ''}
           </div>
         `;
       }).join('');
@@ -851,11 +1078,13 @@
         if (blockedRule) {
           form.classList.add('hidden');
           res.innerHTML = `
-            <div style="font-size:2.6rem;">🛡️</div>
-            <div class="tiny" style="color:var(--rose);font-weight:700;text-transform:uppercase;">Organizer Browser Guard</div>
-            <h2 style="font-size:1.18rem;">Blocked on Organizer's Browser</h2>
-            <p class="muted">This link belongs to <strong>${escapeHtml(data.g)}</strong>. Because this browser created the draw, opening ${blockedRule.allowedName ? "other family members'" : "players'"} links is blocked here.</p>
-            <p class="tiny">Send this link to ${escapeHtml(data.g)} on WhatsApp so they can open it on their own phone.</p>
+            <div class="gift-stage">
+              <div style="font-size:2.8rem;">🛡️</div>
+              <span class="badge badge-crimson">Organizer Browser Guard</span>
+              <h2 style="font-size:1.2rem;">Blocked on Organizer's Browser</h2>
+              <p class="muted">This link belongs to <strong>${escapeHtml(data.g)}</strong>. Because this browser created the draw, opening ${blockedRule.allowedName ? "other family members'" : "players'"} links is blocked here.</p>
+              <p class="tiny">Send this link to ${escapeHtml(data.g)} on WhatsApp so they can open it on their own phone.</p>
+            </div>
           `;
           res.classList.remove('hidden');
           return;
@@ -864,13 +1093,13 @@
         if (requireTapCurtain) {
           form.classList.add('hidden');
           res.innerHTML = `
-            <div style="font-size:2.6rem;">🫣</div>
-            <div class="tiny" style="color:var(--amber);font-weight:700;text-transform:uppercase;">${escapeHtml(data.t || 'Family Chrisma')}</div>
-            <h2 style="font-size:1.25rem;">Hi ${escapeHtml(data.g)}!</h2>
-            <p class="muted">Make sure nobody else is peeking at your phone, then tap below to unwrap your secret Chrisma.</p>
-            <button type="button" id="btn-tap-unwrap-link" class="btn-rose full" style="padding:13px;font-size:0.95rem;">
-              🎁 Tap to Unwrap My Chrisma!
-            </button>
+            <div class="gift-stage">
+              <span class="badge badge-gold">${escapeHtml(data.t || 'Family Chrisma')}</span>
+              <h2 style="font-size:1.35rem;">🎄 Merry Christmas, ${escapeHtml(data.g)}!</h2>
+              <p class="muted">Make sure nobody else is peeking at your screen, then tap the gift box to unwrap your secret match!</p>
+              <button type="button" id="btn-tap-unwrap-link" class="gift-box-btn" aria-label="Tap to unwrap gift">🎁</button>
+              <span class="tiny" style="font-weight:600;">👆 Tap the gift box to open</span>
+            </div>
           `;
           res.classList.remove('hidden');
           document.getElementById('btn-tap-unwrap-link').addEventListener('click', () => {
@@ -883,14 +1112,14 @@
         res.innerHTML = `
           <div><span class="animate-gift">🎁</span></div>
           <div class="tiny">${escapeHtml(data.t || 'Family Chrisma')}</div>
-          <p><strong>${escapeHtml(data.g)}</strong>, your secret Chrisma is:</p>
+          <p style="font-size:0.95rem;"><strong>${escapeHtml(data.g)}</strong>, you are the secret Chrisma for:</p>
           <div class="reveal-box"><div class="reveal-name">${escapeHtml(data.r)}</div></div>
           ${data.h ? `<div class="inner-box" style="text-align:left;"><strong>💡 Their Gift Hint:</strong> ${escapeHtml(data.h)}</div>` : ''}
           <div class="row" style="justify-content:center;">
-            ${data.b ? `<span class="badge">💰 Budget: ${escapeHtml(data.b)}</span>` : ''}
-            ${data.d ? `<span class="badge">📅 ${escapeHtml(data.d)}</span>` : ''}
+            ${data.b ? `<span class="badge badge-gold">💰 Budget: ${escapeHtml(data.b)}</span>` : ''}
+            ${data.d ? `<span class="badge badge-pine">📅 ${escapeHtml(data.d)}</span>` : ''}
           </div>
-          <p class="tiny" style="margin-top:4px;">🤫 Keep this a secret until gift exchange day!</p>
+          <p class="tiny" style="margin-top:4px;">🤫 Keep it a secret until gift exchange day!</p>
         `;
         res.classList.remove('hidden');
         launchConfetti();
@@ -912,11 +1141,25 @@
       btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
     });
 
+    document.getElementById('btn-host-own-game').addEventListener('click', () => {
+      if (history.replaceState) history.replaceState(null, '', location.pathname);
+      else location.hash = '';
+      switchTab('setup');
+    });
+
     document.getElementById('input-title').addEventListener('input', e => { state.eventTitle = e.target.value; saveState(); renderHeader(); });
     document.getElementById('input-budget').addEventListener('input', e => { state.budget = e.target.value; saveState(); });
     document.getElementById('input-date').addEventListener('input', e => { state.exchangeDate = e.target.value; saveState(); });
     document.getElementById('input-symmetric').addEventListener('change', e => { state.symmetricExclusions = e.target.checked; saveState(); });
     document.getElementById('select-organizer-self').addEventListener('change', e => { state.organizerSelfId = e.target.value; saveState(); });
+
+    document.querySelectorAll('[data-budget-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.budget = btn.getAttribute('data-budget-preset');
+        document.getElementById('input-budget').value = state.budget;
+        saveState();
+      });
+    });
 
     document.getElementById('btn-sample-names').addEventListener('click', () => {
       state.members = SAMPLE_11_NAMES.map(name => ({ id: uid(), name, hint: '', excludeIds: [] }));
@@ -959,7 +1202,13 @@
       const nId = e.target.getAttribute('data-member-name');
       if (nId) {
         const m = state.members.find(x => x.id === nId);
-        if (m) { m.name = e.target.value; saveState(); document.getElementById('named-counter').textContent = getActiveMembers().length; renderHeader(); renderOrganizerSelfSelect(); }
+        if (m) {
+          m.name = e.target.value;
+          saveState();
+          document.getElementById('named-counter').textContent = getActiveMembers().length;
+          renderHeader();
+          renderOrganizerSelfSelect();
+        }
         return;
       }
       const hId = e.target.getAttribute('data-member-hint');
@@ -1015,7 +1264,6 @@
       const allowedName = selfMember ? selfMember.name : null;
       saveGuardRule(drawId, allowedName);
 
-      // Immediately scramble into opaque per-person codes; never store plaintext receiverId anywhere!
       const entries = snapshot.map(giver => {
         const receiver = byId[raw[giver.id]];
         const code = encodeSecretCode({
@@ -1068,13 +1316,12 @@
       launchConfetti();
     });
 
-    // WhatsApp Tab Events
     document.getElementById('input-hosted-url').addEventListener('input', e => {
       state.hostedUrl = e.target.value; saveState(); renderWhatsApp();
     });
 
     document.getElementById('btn-copy-group-intro').addEventListener('click', e => {
-      copyTextSafe(buildGroupKickoffMessage(), 'Family WhatsApp Group Message', e.currentTarget);
+      copyTextSafe(buildGroupKickoffMessage(), 'Family WhatsApp Group Message', e.currentTarget, 'Copied group message ✅');
     });
 
     document.getElementById('wa-list').addEventListener('click', async e => {
@@ -1097,7 +1344,7 @@
         const id = copyBtn.getAttribute('data-wa-copy');
         const entry = state.draw.entries.find(x => x.id === id);
         if (!entry) return;
-        const ok = await copyTextSafe(buildBlindWhatsAppMessage(entry), `Private Link for ${entry.name}`, copyBtn);
+        const ok = await copyTextSafe(buildBlindWhatsAppMessage(entry), `Private Link for ${entry.name}`, copyBtn, `Copied link for ${entry.name} ✅`);
         if (ok) { entry.waSent = true; saveState(); setTimeout(render, 800); }
         return;
       }
@@ -1123,6 +1370,7 @@
       saveState();
       render();
       launchConfetti();
+      showToast('Fresh random draw created! 🎲');
     });
 
     document.getElementById('btn-wa-reset').addEventListener('click', () => {
@@ -1145,6 +1393,7 @@
       const match = hash.match(/code=([^&]+)/);
       if (match) {
         const code = decodeURIComponent(match[1]);
+        guestLinkMode = true;
         state.activeTab = 'code';
         render();
         document.getElementById('decode-input').value = code;
@@ -1154,6 +1403,7 @@
       return false;
     }
 
+    startSnowfall();
     window.addEventListener('hashchange', checkHashCode);
     if (!checkHashCode()) render();
   </script>
