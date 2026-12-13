@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Chrisma — 11-Player Secret Gift Game</title>
+  <meta name="description" content="Tap to unwrap your secret Family Chrisma match!" />
+  <meta property="og:title" content="🎄 Family Chrisma — Secret Gift Game" />
+  <meta property="og:description" content="Tap your private link to see who you're gifting this Christmas!" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --soft: #f1f5f9;
+      --primary: #0f172a;
+      --primary-fg: #ffffff;
+      --rose: #e11d48;
+      --rose-hover: #be123c;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+      --amber: #d97706;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #111827;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --soft: #1e293b;
+        --primary: #f8fafc;
+        --primary-fg: #0f172a;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    .inner-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+
+    h1 { margin: 0; font-size: 1.2rem; font-weight: 800; }
+    h2 { margin: 0; font-size: 1rem; font-weight: 700; }
+    h3 { margin: 0; font-size: 0.95rem; font-weight: 700; }
+    p { margin: 0; }
+    .muted { color: var(--muted); font-size: 0.82rem; }
+    .tiny { color: var(--muted); font-size: 0.76rem; }
+
+    input[type="text"], input[type="password"], input[type="url"], textarea, select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus, select:focus { outline: 2px solid var(--emerald); border-color: transparent; }
+
+    button, .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+      transition: opacity 0.15s, background 0.15s, transform 0.1s;
+    }
+    button:hover, .btn-link:hover { opacity: 0.9; }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.55; cursor: default; transform: none; }
+
+    .btn-primary { background: var(--primary); color: var(--primary-fg); border-color: transparent; }
+    .btn-emerald { background: var(--emerald); color: #fff; border-color: transparent; }
+    .btn-emerald:hover { background: var(--emerald-hover); }
+    .btn-rose { background: var(--rose); color: #fff; border-color: transparent; }
+    .btn-rose:hover { background: var(--rose-hover); }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; border-color: transparent; }
+    .btn-whatsapp:hover { background: var(--whatsapp-hover); }
+    .btn-danger-soft { background: rgba(225, 29, 72, 0.12); color: #e11d48; border-color: rgba(225, 29, 72, 0.3); }
+    .btn-amber-soft { background: rgba(217, 119, 6, 0.12); color: #d97706; border-color: rgba(217, 119, 6, 0.3); }
+
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--border); }
+    .tab-btn { white-space: nowrap; padding: 8px 14px; border-radius: 10px; background: transparent; }
+    .tab-btn.active { background: var(--primary); color: var(--primary-fg); border-color: transparent; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--soft);
+    }
+    .badge-emerald { background: rgba(5, 150, 105, 0.14); color: #10b981; border-color: rgba(16, 185, 129, 0.3); }
+    .badge-rose { background: rgba(225, 29, 72, 0.14); color: #f43f5e; border-color: rgba(244, 63, 94, 0.3); }
+    .badge-amber { background: rgba(217, 119, 6, 0.14); color: #f59e0b; border-color: rgba(245, 158, 11, 0.3); }
+
+    .progress-track { width: 100%; height: 10px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+    .progress-fill { height: 100%; background: #10b981; transition: width 0.3s ease; }
+
+    .member-row { display: flex; flex-direction: column; gap: 8px; }
+    .member-inputs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .member-num {
+      width: 26px; height: 26px; border-radius: 999px;
+      background: var(--soft); font-size: 0.76rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    .reveal-box {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.13);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      text-align: center;
+    }
+    .reveal-name { font-size: 1.65rem; font-weight: 800; color: #10b981; }
+
+    .alert-error {
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(225, 29, 72, 0.12);
+      border: 1px solid rgba(225, 29, 72, 0.3);
+      color: #f43f5e;
+      font-size: 0.84rem;
+    }
+    .mission-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      text-align: left;
+      font-size: 0.84rem;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 40;
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; max-width: 420px; width: 100%;
+      padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      text-align: center;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+
+    #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+    .hidden { display: none !important; }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 6px; }
+    .full { width: 100%; }
+
+    @keyframes floatGift {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    .animate-gift { animation: floatGift 2.5s ease-in-out infinite; display: inline-block; font-size: 3rem; }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="card">
+      <div class="row-between">
+        <div class="row">
+          <div style="width:44px;height:44px;border-radius:12px;background:rgba(225,29,72,0.14);border:1px solid rgba(225,29,72,0.3);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🎄</div>
+          <div>
+            <h1 id="header-title">Family Chrisma Draw</h1>
+            <p class="muted">11-Player Random Gift Game &amp; WhatsApp Sharing</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="badge badge-emerald" id="badge-count">0 / 11 Named</span>
+          <span class="badge" id="badge-status">Setup Mode</span>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="Game Navigation">
+        <button type="button" class="tab-btn" data-tab="setup">1. Setup (11)</button>
+        <button type="button" class="tab-btn" data-tab="whatsapp">2. Share via WhatsApp</button>
+        <button type="button" class="tab-btn" data-tab="draw">3. Pass-the-Phone</button>
+        <button type="button" class="tab-btn" data-tab="party">4. Guess &amp; Circle</button>
+        <button type="button" class="tab-btn" data-tab="code">5. Open Code</button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: SETUP -->
+    <section id="tab-setup" class="stack">
+      <div class="card stack">
+        <div class="row-between">
+          <h2>1. Event Details &amp; Rules</h2>
+          <div class="row">
+            <button type="button" id="btn-sample-names">✨ Fill 11 Sample Names</button>
+            <button type="button" id="btn-open-paste">📋 Paste Name List</button>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <label class="stack-sm">
+            <span class="tiny">Event Title</span>
+            <input id="input-title" type="text" placeholder="Family Christmas 2026" />
+          </label>
+          <label class="stack-sm">
+            <span class="tiny">Gift Budget</span>
+            <input id="input-budget" type="text" placeholder="e.g. ₹1,000 or $25" />
+          </label>
+          <label class="stack-sm">
+            <span class="tiny">Exchange Date</span>
+            <input id="input-date" type="text" placeholder="e.g. Dec 25, 7 PM" />
+          </label>
+          <label class="stack-sm">
+            <span class="tiny">Organizer PIN (Optional)</span>
+            <input id="input-pin" type="password" maxlength="8" placeholder="Lock admin view" />
+          </label>
+        </div>
+
+        <div class="row-between" style="padding-top:10px;border-top:1px solid var(--border);">
+          <label class="row" style="cursor:pointer;font-size:0.84rem;">
+            <input id="input-missions" type="checkbox" />
+            <span>Include fun <strong>Secret Chrisma Missions</strong></span>
+          </label>
+          <label class="row" style="cursor:pointer;font-size:0.84rem;">
+            <input id="input-symmetric" type="checkbox" checked />
+            <span>Symmetric exclusions (both ways)</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="paste-box" class="card stack hidden">
+        <div class="row-between">
+          <h3>Paste Family Names (one per line or comma-separated)</h3>
+          <button type="button" id="btn-close-paste">Close ✕</button>
+        </div>
+        <textarea id="paste-textarea" rows="4" placeholder="Mom&#10;Dad&#10;Alex&#10;Priya..."></textarea>
+        <div class="row" style="justify-content:flex-end;">
+          <button type="button" id="btn-apply-paste" class="btn-primary">Apply Names</button>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <div class="row-between">
+          <div>
+            <h2>2. Family Members (<span id="named-counter">0</span> / <span id="total-counter">11</span>)</h2>
+            <p class="tiny">Enter all 11 names, optional gift hints, and any "Cannot Draw" rules (e.g. spouses).</p>
+          </div>
+          <div class="row">
+            <button type="button" id="btn-add-member">+ Add Slot</button>
+            <button type="button" id="btn-reset-11">Reset to 11</button>
+          </div>
+        </div>
+
+        <div id="members-list" class="stack"></div>
+        <div id="setup-error" class="alert-error hidden"></div>
+
+        <div class="row-between" style="padding-top:10px;border-top:1px solid var(--border);">
+          <p class="tiny">Randomly assigns 1 unique receiver per person (no self-draws).</p>
+          <button type="button" id="btn-generate-draw" class="btn-emerald" style="padding:11px 18px;font-size:0.9rem;">
+            🎲 Draw Matches &amp; Share on WhatsApp
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WHATSAPP SHARING HUB -->
+    <section id="tab-whatsapp" class="stack hidden">
+      <div id="wa-empty" class="card stack hidden" style="text-align:center;padding:34px 16px;">
+        <div style="font-size:2.5rem;">📲</div>
+        <h2>Draw Matches First to Share on WhatsApp</h2>
+        <p class="muted">Enter your 11 family members in Setup and click "Draw Matches &amp; Share on WhatsApp".</p>
+        <div><button type="button" class="btn-primary" onclick="switchTab('setup')">Go to Setup</button></div>
+      </div>
+
+      <div id="wa-active" class="stack">
+        <div class="card stack">
+          <div class="row-between">
+            <div>
+              <h2>📲 Send Secret Matches via WhatsApp</h2>
+              <p class="muted">Choose how to send each of the 11 family members their random Chrisma.</p>
+            </div>
+            <span class="badge badge-emerald" id="wa-sent-counter">0 / 11 Sent</span>
+          </div>
+
+          <!-- Share Mode Selector -->
+          <div class="grid-2">
+            <label class="inner-box row" style="cursor:pointer;align-items:flex-start;">
+              <input type="radio" name="wa-mode" value="secret" checked style="margin-top:4px;" />
+              <div>
+                <div style="font-weight:700;font-size:0.86rem;">🔒 Secret Link / Code (Recommended)</div>
+                <div class="tiny">Sends a scrambled code or 1-tap link so <strong>even you don't see who they got</strong> when sending!</div>
+              </div>
+            </label>
+            <label class="inner-box row" style="cursor:pointer;align-items:flex-start;">
+              <input type="radio" name="wa-mode" value="readmore" style="margin-top:4px;" />
+              <div>
+                <div style="font-weight:700;font-size:0.86rem;">⚡ Direct WhatsApp "Read More" Text</div>
+                <div class="tiny">No website or code needed! Hides the name behind WhatsApp's "Read more" fold (visible to sender).</div>
+              </div>
+            </label>
+          </div>
+
+          <div id="wa-url-box" class="inner-box stack-sm">
+            <label class="stack-sm">
+              <span class="tiny"><strong>Optional Hosted Game URL</strong> (for 1-tap unwrap links — e.g. if hosted on Netlify Drop / GitHub Pages):</span>
+              <input id="input-hosted-url" type="url" placeholder="https://your-family-chrisma.netlify.app (leave blank to send CHRISMA code)" />
+            </label>
+            <div class="tiny">
+              Tip: Want 1-tap links on WhatsApp? Drag this folder to <strong>app.netlify.com/drop</strong> (free, 10 seconds), paste the URL above, and every WhatsApp button becomes a 1-tap reveal link! Or leave it blank and send the <code>CHRISMA-...</code> code or use Direct "Read More" mode.
+            </div>
+          </div>
+        </div>
+
+        <div id="wa-list" class="grid-2"></div>
+
+        <div class="card row-between">
+          <span class="tiny">Need to redo the draw?</span>
+          <div class="row">
+            <button type="button" id="btn-wa-reshuffle" class="btn-amber-soft">🎲 Redraw Everyone</button>
+            <button type="button" id="btn-wa-reset" class="btn-danger-soft">Edit Setup</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PASS-THE-PHONE DRAW & REVEAL -->
+    <section id="tab-draw" class="stack hidden">
+      <div id="draw-empty" class="card stack hidden" style="text-align:center;padding:34px 16px;">
+        <div style="font-size:2.5rem;">🎁</div>
+        <h2>No Chrisma Draw Yet</h2>
+        <p class="muted">Create the 11-player draw in Setup first.</p>
+        <div><button type="button" class="btn-primary" onclick="switchTab('setup')">Go to Setup</button></div>
+      </div>
+
+      <div id="draw-active" class="stack">
+        <div class="card stack">
+          <div class="row-between">
+            <div>
+              <h2>Pass-the-Phone Secret Reveal</h2>
+              <p class="muted">If the family is together, pass one phone around and tap your own name privately.</p>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-weight:700;font-size:0.9rem;" id="reveal-progress-text">0 / 11 Locked</div>
+              <div class="tiny" id="event-summary-line"></div>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="reveal-progress-bar" style="width:0%"></div></div>
+        </div>
+
+        <div id="draw-grid" class="grid-3"></div>
+
+        <div class="card stack">
+          <div class="row-between">
+            <div>
+              <h3>🛠️ Organizer Unlock</h3>
+              <p class="tiny">Unlock a member's card if they forgot who they drew.</p>
+            </div>
+            <button type="button" id="btn-toggle-organizer">Open Organizer Tools</button>
+          </div>
+          <div id="organizer-panel" class="hidden row-between" style="padding-top:10px;border-top:1px solid var(--border);">
+            <div class="row">
+              <select id="unlock-select" style="width:auto;min-width:160px;"></select>
+              <button type="button" id="btn-unlock-member">🔓 Unlock Card</button>
+            </div>
+            <div class="row">
+              <button type="button" id="btn-reshuffle" class="btn-amber-soft">🎲 Redraw Everyone</button>
+              <button type="button" id="btn-clear-draw" class="btn-danger-soft">Edit Setup</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: GUESS & GRAND REVEAL -->
+    <section id="tab-party" class="stack hidden">
+      <div id="party-empty" class="card stack hidden" style="text-align:center;padding:34px 16px;">
+        <div style="font-size:2.5rem;">🥳</div>
+        <h2>Party Reveal Unlocks After a Draw</h2>
+        <p class="muted">Create your draw in Setup first, then come here on Christmas Day to guess &amp; reveal!</p>
+      </div>
+
+      <div id="party-active" class="stack">
+        <div class="card row-between">
+          <div>
+            <h2>🎅 Christmas Day: Guess Your Chrisma!</h2>
+            <p class="muted">Each recipient guesses who bought their gift before revealing.</p>
+          </div>
+          <div class="row">
+            <span class="badge badge-emerald" id="party-score">Score: 0 / 11</span>
+            <button type="button" id="btn-show-circle" class="btn-primary">✨ Reveal Full Circle</button>
+          </div>
+        </div>
+
+        <div id="party-grid" class="grid-2"></div>
+
+        <div id="circle-card" class="card stack hidden">
+          <div class="row-between">
+            <div>
+              <h3>🌟 The Family Gift Circle</h3>
+              <p class="tiny">Arrows show Giver → Receiver</p>
+            </div>
+            <button type="button" id="btn-hide-circle">Hide Circle</button>
+          </div>
+          <div class="grid-2" style="align-items:center;">
+            <div style="display:flex;justify-content:center;overflow-x:auto;">
+              <svg id="gift-circle-svg" viewBox="0 0 440 440" style="width:100%;max-width:410px;height:auto;"></svg>
+            </div>
+            <div id="gift-pairs-table" class="stack-sm"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SECRET CODE DECODER -->
+    <section id="tab-code" class="stack hidden">
+      <div class="card stack" style="max-width:540px;margin:0 auto;width:100%;">
+        <div style="text-align:center;">
+          <div style="font-size:2.2rem;">✉️</div>
+          <h2>Unwrap Your Secret Chrisma</h2>
+          <p class="muted">Paste the <code>CHRISMA-...</code> code from WhatsApp below to reveal who you're gifting.</p>
+        </div>
+
+        <textarea id="decode-input" rows="3" placeholder="Paste CHRISMA-... code here" style="font-family:monospace;font-size:0.8rem;"></textarea>
+        <button type="button" id="btn-decode-code" class="btn-emerald full" style="padding:11px;">🎁 Unwrap My Secret Match</button>
+
+        <div id="decode-error" class="alert-error hidden"></div>
+        <div id="decode-result" class="inner-box stack hidden" style="text-align:center;padding:18px;"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PRIVACY & REVEAL MODAL -->
+  <div id="reveal-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div id="modal-curtain" class="stack">
+        <div style="font-size:2.5rem;">🫣</div>
+        <div class="tiny" style="color:var(--amber);font-weight:700;text-transform:uppercase;">Privacy Check</div>
+        <h2 id="curtain-name" style="font-size:1.25rem;">Pass to Member</h2>
+        <p class="muted">Make sure nobody else is peeking at the screen!</p>
+        <button type="button" id="btn-unwrap-gift" class="btn-rose full" style="padding:12px;">
+          🎁 I'm <span id="curtain-btn-name"></span> — Reveal!
+        </button>
+        <button type="button" id="btn-cancel-modal" class="full">Go Back</button>
+      </div>
+
+      <div id="modal-revealed" class="stack hidden">
+        <div><span class="animate-gift">🎁</span></div>
+        <p class="muted"><span id="reveal-giver-name"></span>, your secret Chrisma is:</p>
+        <div class="reveal-box">
+          <div class="reveal-name" id="reveal-receiver-name">Name</div>
+        </div>
+        <div id="reveal-hint-box" class="inner-box hidden" style="text-align:left;">
+          <div class="tiny" style="font-weight:700;">💡 Gift Hint / Wishlist</div>
+          <div id="reveal-hint-text" style="font-size:0.9rem;margin-top:2px;"></div>
+        </div>
+        <div id="reveal-meta-box" class="row" style="justify-content:center;"></div>
+        <div id="reveal-mission-box" class="mission-box hidden">
+          <div class="row-between">
+            <strong style="color:var(--amber);">🕵️ Secret Mission</strong>
+            <button type="button" id="btn-reroll-mission" style="padding:3px 8px;font-size:0.74rem;">New Mission</button>
+          </div>
+          <p id="reveal-mission-text" style="margin-top:4px;"></p>
+        </div>
+        <button type="button" id="btn-lock-card" class="btn-primary full" style="padding:12px;">🔒 Got It — Hide &amp; Lock Card</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORGANIZER PIN MODAL -->
+  <div id="pin-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:330px;text-align:left;">
+      <h3>🔐 Enter Organizer PIN</h3>
+      <p class="tiny">Required to unlock cards, reshuffle, or view the full gift circle.</p>
+      <input id="pin-prompt-input" type="password" placeholder="Enter PIN" />
+      <p id="pin-prompt-error" class="tiny hidden" style="color:var(--rose);">Incorrect PIN. Try again.</p>
+      <div class="row" style="justify-content:flex-end;">
+        <button type="button" id="btn-pin-cancel">Cancel</button>
+        <button type="button" id="btn-pin-submit" class="btn-primary">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'chrisma_family11_whatsapp_v1';
+    const CODE_SALT = 'CHRISMA2026FAMILY';
+
+    const SECRET_MISSIONS = [
+      "Write a 2-line rhyming clue about yourself on the gift tag without signing your name.",
+      "Wrap the gift with a funny decoy box or extra layers of newspaper.",
+      "Attach a mini candy cane or chocolate with a mysterious 'From Your Chrisma' note.",
+      "Give your recipient one playful compliment on Christmas morning without giving yourself away.",
+      "Draw a tiny secret symbol (star or snowman) inside the card as your calling card.",
+      "Include one handmade or handwritten memory note alongside the gift.",
+      "Drop a harmless red-herring clue during the week so they suspect someone else!",
+      "Wrap the gift using at least two festive colors (red, green, gold, or silver).",
+      "Add a 'Guess Who?' multiple-choice card listing 3 possible family members.",
+      "Place the gift under the tree at a sneaky moment when nobody is watching.",
+      "Write your gift tag in ALL CAPS to disguise your handwriting!"
+    ];
+
+    const SAMPLE_11_NAMES = [
+      "Grandpa Joe", "Grandma Mary", "Dad", "Mom",
+      "Uncle Sam", "Aunt Clara", "Alex", "Priya",
+      "Leo", "Maya", "Baby Noor"
+    ];
+
+    function uid() {
+      return 'm_' + Math.random().toString(36).slice(2, 9);
+    }
+
+    function createDefaultMembers(count = 11) {
+      return Array.from({ length: count }, () => ({ id: uid(), name: '', hint: '', excludeIds: [] }));
+    }
+
+    function detectHostedUrl() {
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        return location.origin + location.pathname;
+      }
+      return '';
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.members)) return parsed;
+        }
+      } catch (_) {}
+      return {
+        eventTitle: 'Family Christmas 2026',
+        budget: '',
+        exchangeDate: 'Dec 25',
+        organizerPin: '',
+        hostedUrl: detectHostedUrl(),
+        waMode: 'secret',
+        includeMissions: true,
+        symmetricExclusions: true,
+        members: createDefaultMembers(11),
+        draw: null,
+        activeTab: 'setup',
+        circleVisible: false
+      };
+    }
+
+    let state = loadState();
+    if (!state.hostedUrl) state.hostedUrl = detectHostedUrl();
+    let currentModalGiverId = null;
+    let expandedExclusionsId = null;
+    let organizerUnlockedSession = false;
+    let pendingPinCallback = null;
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // Crypto random + MRV backtracking derangement solver
+    function cryptoRandInt(max) {
+      const arr = new Uint32Array(1);
+      crypto.getRandomValues(arr);
+      return arr[0] % max;
+    }
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = cryptoRandInt(i + 1);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function solveChrismaDraw(members) {
+      const ids = members.map(m => m.id);
+      const n = ids.length;
+      if (n < 2) return null;
+
+      const allowed = {};
+      for (const m of members) {
+        const blocked = new Set([m.id, ...(m.excludeIds || [])]);
+        allowed[m.id] = ids.filter(tid => !blocked.has(tid));
+        if (allowed[m.id].length === 0) return null;
+      }
+      for (const tid of ids) {
+        if (!ids.some(gId => allowed[gId].includes(tid))) return null;
+      }
+
+      const assignment = {};
+      const usedReceivers = new Set();
+      let steps = 0;
+
+      function backtrack(count) {
+        if (++steps > 80000) return false;
+        if (count === n) return true;
+        let bestGiver = null;
+        let bestCandidates = null;
+        for (const gId of ids) {
+          if (assignment[gId]) continue;
+          const candidates = allowed[gId].filter(rId => !usedReceivers.has(rId));
+          if (candidates.length === 0) return false;
+          if (!bestCandidates || candidates.length < bestCandidates.length) {
+            bestGiver = gId;
+            bestCandidates = candidates;
+            if (candidates.length === 1) break;
+          }
+        }
+        for (const rId of shuffle(bestCandidates)) {
+          assignment[bestGiver] = rId;
+          usedReceivers.add(rId);
+          if (backtrack(count + 1)) return true;
+          usedReceivers.delete(rId);
+          delete assignment[bestGiver];
+        }
+        return false;
+      }
+
+      return backtrack(0) ? assignment : null;
+    }
+
+    // Secret Code encode / decode
+    function xorBytes(bytes, key) {
+      const out = new Uint8Array(bytes.length);
+      for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ key.charCodeAt(i % key.length);
+      return out;
+    }
+
+    function encodeSecretCode(payload) {
+      const utf8 = new TextEncoder().encode(JSON.stringify(payload));
+      const xored = xorBytes(utf8, CODE_SALT);
+      let binary = '';
+      for (const b of xored) binary += String.fromCharCode(b);
+      return 'CHRISMA-' + btoa(binary);
+    }
+
+    function decodeSecretCode(rawCode) {
+      const trimmed = rawCode.trim();
+      const body = trimmed.startsWith('CHRISMA-') ? trimmed.slice(8) : trimmed;
+      const binary = atob(body);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      const json = new TextDecoder().decode(xorBytes(bytes, CODE_SALT));
+      const data = JSON.parse(json);
+      if (!data || !data.g || !data.r) throw new Error('Invalid');
+      return data;
+    }
+
+    // Confetti
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#e11d48', '#10b981', '#f59e0b', '#3b82f6', '#ec4899', '#fbbf24'];
+      confettiParticles = Array.from({ length: 80 }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+        y: canvas.height / 2 - 40,
+        vx: (Math.random() - 0.5) * 11,
+        vy: Math.random() * -11 - 3,
+        size: Math.random() * 7 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.25,
+        life: 1
+      }));
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        for (const p of confettiParticles) {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.rot += p.vRot; p.life -= 0.012;
+          if (p.life > 0 && p.y < canvas.height + 20) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            ctx.restore();
+          }
+        }
+        confettiAnimId = alive ? requestAnimationFrame(tick) : null;
+      }
+      tick();
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      render();
+    }
+
+    function requireOrganizerAuth(callback) {
+      const pin = (state.organizerPin || '').trim();
+      if (!pin || organizerUnlockedSession) { callback(); return; }
+      pendingPinCallback = callback;
+      const modal = document.getElementById('pin-modal');
+      const input = document.getElementById('pin-prompt-input');
+      input.value = '';
+      document.getElementById('pin-prompt-error').classList.add('hidden');
+      modal.classList.remove('hidden');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function getActiveMembers() {
+      return state.members.filter(m => m.name.trim().length > 0);
+    }
+
+    function getMemberById(id) {
+      return state.members.find(m => m.id === id) || (state.draw?.membersSnapshot || []).find(m => m.id === id);
+    }
+
+    function buildWhatsAppMessage(member, entry) {
+      const receiver = getMemberById(entry.receiverId);
+      const title = state.eventTitle.trim() || 'Family Chrisma 2026';
+
+      if (state.waMode === 'readmore') {
+        const fold = Array(12).fill('.').join('\n');
+        const lines = [
+          `🎄 *${title}* 🎁`,
+          `Hi *${member.name}*! Make sure nobody is peeking, then tap *Read more* below to see your secret Chrisma 👇`,
+          fold,
+          `🤫 You are gifting: *${receiver.name}*`,
+          receiver.hint ? `💡 Gift Hint: ${receiver.hint}` : '',
+          state.budget.trim() ? `💰 Budget: ${state.budget.trim()}` : '',
+          state.exchangeDate.trim() ? `📅 Exchange Date: ${state.exchangeDate.trim()}` : '',
+          state.includeMissions !== false ? `🕵️ Secret Mission: ${entry.mission}` : '',
+          `Keep it a secret until Christmas! 🎅`
+        ].filter(Boolean);
+        return lines.join('\n');
+      }
+
+      const code = encodeSecretCode({
+        t: title,
+        g: member.name,
+        r: receiver.name,
+        h: receiver.hint || '',
+        b: state.budget || '',
+        d: state.exchangeDate || '',
+        m: state.includeMissions !== false ? entry.mission : ''
+      });
+
+      const baseUrl = (state.hostedUrl || '').trim().replace(/#.*$/, '');
+      if (baseUrl) {
+        const deepLink = `${baseUrl}#code=${encodeURIComponent(code)}`;
+        return `🎄 *${title}* 🎁\nHi *${member.name}*! Tap your private link to unwrap your random Chrisma match (nobody else can see it):\n\n${deepLink}`;
+      }
+
+      return `🎄 *${title}* 🎁\nHi *${member.name}*! Open the Family Chrisma game -> *5. Open Code* tab and paste this secret code to unwrap who you are gifting:\n\n${code}`;
+    }
+
+    // Rendering
+    function renderHeader() {
+      document.getElementById('header-title').textContent = state.eventTitle.trim() || 'Family Chrisma Draw';
+      const namedCount = getActiveMembers().length;
+      document.getElementById('badge-count').textContent = state.draw
+        ? `${state.draw.membersSnapshot.length} Players Drawn`
+        : `${namedCount} / ${state.members.length} Named`;
+
+      const statusEl = document.getElementById('badge-status');
+      if (state.draw) {
+        const sentCount = Object.values(state.draw.assignments).filter(a => a.waSent).length;
+        statusEl.textContent = `${sentCount} / ${state.draw.membersSnapshot.length} Sent on WhatsApp`;
+      } else {
+        statusEl.textContent = 'Setup Mode';
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === state.activeTab);
+      });
+
+      ['setup', 'whatsapp', 'draw', 'party', 'code'].forEach(id => {
+        document.getElementById('tab-' + id).classList.toggle('hidden', state.activeTab !== id);
+      });
+    }
+
+    function renderSetup() {
+      document.getElementById('input-title').value = state.eventTitle || '';
+      document.getElementById('input-budget').value = state.budget || '';
+      document.getElementById('input-date').value = state.exchangeDate || '';
+      document.getElementById('input-pin').value = state.organizerPin || '';
+      document.getElementById('input-missions').checked = state.includeMissions !== false;
+      document.getElementById('input-symmetric').checked = state.symmetricExclusions !== false;
+
+      document.getElementById('named-counter').textContent = getActiveMembers().length;
+      document.getElementById('total-counter').textContent = state.members.length;
+
+      document.getElementById('members-list').innerHTML = state.members.map((m, idx) => {
+        const exCount = (m.excludeIds || []).filter(eid => state.members.some(o => o.id === eid && o.id !== m.id)).length;
+        const isExpanded = expandedExclusionsId === m.id;
+        const others = state.members.filter(o => o.id !== m.id);
+        return `
+          <div class="inner-box member-row">
+            <div class="member-inputs">
+              <span class="member-num">${idx + 1}</span>
+              <input type="text" data-member-name="${m.id}" value="${escapeHtml(m.name)}" placeholder="Family Member ${idx + 1}" style="flex:1 1 160px;" />
+              <input type="text" data-member-hint="${m.id}" value="${escapeHtml(m.hint)}" placeholder="Optional gift hint" style="flex:1 1 180px;" />
+              <button type="button" data-toggle-exclusions="${m.id}" class="${exCount > 0 ? 'btn-amber-soft' : ''}">🚫 Rules ${exCount > 0 ? `(${exCount})` : ''}</button>
+              ${state.members.length > 3 ? `<button type="button" data-remove-member="${m.id}" title="Remove">✕</button>` : ''}
+            </div>
+            ${isExpanded ? `
+              <div class="stack-sm" style="padding-top:8px;border-top:1px solid var(--border);">
+                <div class="tiny">Cannot draw:</div>
+                <div class="row">
+                  ${others.map(o => {
+                    const checked = (m.excludeIds || []).includes(o.id);
+                    const label = o.name.trim() || `Member ${state.members.indexOf(o) + 1}`;
+                    return `
+                      <label class="badge" style="cursor:pointer;gap:6px;${checked ? 'background:rgba(225,29,72,0.14);color:#f43f5e;border-color:rgba(244,63,94,0.35);' : ''}">
+                        <input type="checkbox" data-excl-giver="${m.id}" data-excl-target="${o.id}" ${checked ? 'checked' : ''} />
+                        <span>${escapeHtml(label)}</span>
+                      </label>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderWhatsApp() {
+      const empty = document.getElementById('wa-empty');
+      const active = document.getElementById('wa-active');
+      if (!state.draw) {
+        empty.classList.remove('hidden'); active.classList.add('hidden'); return;
+      }
+      empty.classList.add('hidden'); active.classList.remove('hidden');
+
+      document.querySelectorAll('input[name="wa-mode"]').forEach(r => {
+        r.checked = r.value === (state.waMode || 'secret');
+      });
+      document.getElementById('wa-url-box').classList.toggle('hidden', state.waMode === 'readmore');
+      document.getElementById('input-hosted-url').value = state.hostedUrl || '';
+
+      const members = state.draw.membersSnapshot;
+      const sentCount = Object.values(state.draw.assignments).filter(a => a.waSent).length;
+      document.getElementById('wa-sent-counter').textContent = `${sentCount} / ${members.length} Sent`;
+
+      document.getElementById('wa-list').innerHTML = members.map((m, idx) => {
+        const entry = state.draw.assignments[m.id];
+        const msg = buildWhatsAppMessage(m, entry);
+        const waHref = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        return `
+          <div class="card stack-sm" style="${entry.waSent ? 'border-color:rgba(16,185,129,0.45);' : ''}">
+            <div class="row-between">
+              <div>
+                <div class="tiny">Member ${idx + 1}</div>
+                <div style="font-weight:700;font-size:1rem;">${escapeHtml(m.name)}</div>
+              </div>
+              <button type="button" data-toggle-sent="${m.id}" class="${entry.waSent ? 'badge badge-emerald' : 'badge'}" style="cursor:pointer;">
+                ${entry.waSent ? 'Sent ✅' : 'Not Sent'}
+              </button>
+            </div>
+            <div class="row" style="margin-top:4px;">
+              <a href="${waHref}" target="_blank" rel="noopener noreferrer" data-wa-send="${m.id}" class="btn-link btn-whatsapp" style="flex:1;">
+                📲 Send on WhatsApp
+              </a>
+              <button type="button" data-wa-copy="${m.id}">📋 Copy</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDraw() {
+      const empty = document.getElementById('draw-empty');
+      const active = document.getElementById('draw-active');
+      if (!state.draw) { empty.classList.remove('hidden'); active.classList.add('hidden'); return; }
+      empty.classList.add('hidden'); active.classList.remove('hidden');
+
+      const members = state.draw.membersSnapshot;
+      const lockedCount = Object.values(state.draw.assignments).filter(a => a.locked).length;
+      document.getElementById('reveal-progress-text').textContent = `${lockedCount} / ${members.length} Locked`;
+      document.getElementById('reveal-progress-bar').style.width = `${Math.round((lockedCount / members.length) * 100)}%`;
+
+      const meta = [];
+      if (state.budget.trim()) meta.push(`Budget: ${state.budget.trim()}`);
+      if (state.exchangeDate.trim()) meta.push(`Date: ${state.exchangeDate.trim()}`);
+      document.getElementById('event-summary-line').textContent = meta.join(' • ') || 'Pass & Draw';
+
+      document.getElementById('draw-grid').innerHTML = members.map((m, idx) => {
+        const isLocked = state.draw.assignments[m.id].locked;
+        return `
+          <div class="card stack-sm" style="${isLocked ? 'border-color:rgba(16,185,129,0.4);' : ''}">
+            <div class="row-between">
+              <div>
+                <div class="tiny">Player ${idx + 1}</div>
+                <div style="font-weight:700;">${escapeHtml(m.name)}</div>
+              </div>
+              <span class="badge ${isLocked ? 'badge-emerald' : 'badge-rose'}">${isLocked ? 'Locked ✅' : 'Waiting 🎁'}</span>
+            </div>
+            <button type="button" data-open-reveal="${m.id}" class="${isLocked ? 'full' : 'btn-rose full'}" ${isLocked ? 'disabled' : ''}>
+              ${isLocked ? '🔒 Already Drawn' : 'Tap to Draw Privately'}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('unlock-select').innerHTML = members.map(m => `<option value="${m.id}">${escapeHtml(m.name)}</option>`).join('');
+    }
+
+    function renderParty() {
+      const empty = document.getElementById('party-empty');
+      const active = document.getElementById('party-active');
+      if (!state.draw) { empty.classList.remove('hidden'); active.classList.add('hidden'); return; }
+      empty.classList.add('hidden'); active.classList.remove('hidden');
+
+      const members = state.draw.membersSnapshot;
+      const giverFor = {};
+      for (const [gId, entry] of Object.entries(state.draw.assignments)) giverFor[entry.receiverId] = gId;
+
+      const correctCount = members.filter(m => state.draw.assignments[m.id]?.guessedCorrectly === true).length;
+      document.getElementById('party-score').textContent = `Score: ${correctCount} / ${members.length}`;
+
+      document.getElementById('party-grid').innerHTML = members.map(receiver => {
+        const actualGiver = getMemberById(giverFor[receiver.id]);
+        const partyState = state.draw.assignments[receiver.id];
+        const revealed = !!partyState.partyRevealed;
+        const guessId = partyState.guessId || '';
+        const options = members.filter(o => o.id !== receiver.id);
+        return `
+          <div class="card stack-sm">
+            <div class="row-between">
+              <div>
+                <div class="tiny">Recipient</div>
+                <div style="font-weight:700;">${escapeHtml(receiver.name)}</div>
+              </div>
+              ${revealed ? `<span class="badge ${partyState.guessedCorrectly ? 'badge-emerald' : 'badge-amber'}">${partyState.guessedCorrectly ? 'Guessed Right! 🎉' : 'Surprise! 🎁'}</span>` : ''}
+            </div>
+            ${!revealed ? `
+              <div class="row">
+                <select data-guess-select="${receiver.id}" style="flex:1;">
+                  <option value="">Who was your Chrisma?</option>
+                  ${options.map(o => `<option value="${o.id}" ${guessId === o.id ? 'selected' : ''}>${escapeHtml(o.name)}</option>`).join('')}
+                </select>
+                <button type="button" data-party-reveal="${receiver.id}" class="btn-rose">Reveal!</button>
+              </div>
+            ` : `
+              <div class="inner-box row-between">
+                <span>Secret Chrisma: <strong style="color:#10b981;">${escapeHtml(actualGiver.name)}</strong></span>
+                <span>🎁</span>
+              </div>
+            `}
+          </div>
+        `;
+      }).join('');
+
+      const circleCard = document.getElementById('circle-card');
+      circleCard.classList.toggle('hidden', !state.circleVisible);
+      if (state.circleVisible) renderGiftCircleSVG();
+    }
+
+    function renderGiftCircleSVG() {
+      if (!state.draw) return;
+      const members = state.draw.membersSnapshot;
+      const n = members.length;
+      const svg = document.getElementById('gift-circle-svg');
+      const cx = 220, cy = 220, radius = 158;
+      const styles = getComputedStyle(document.documentElement);
+      const fg = styles.getPropertyValue('--text').trim() || '#f1f5f9';
+      const cardBg = styles.getPropertyValue('--card').trim() || '#111827';
+      const borderCol = styles.getPropertyValue('--border').trim() || '#334155';
+
+      const pos = {};
+      members.forEach((m, i) => {
+        const angle = (i / n) * Math.PI * 2 - Math.PI / 2;
+        pos[m.id] = { x: cx + Math.cos(angle) * radius, y: cy + Math.sin(angle) * radius };
+      });
+
+      const arrows = members.map((g, i) => {
+        const p1 = pos[g.id];
+        const p2 = pos[state.draw.assignments[g.id].receiverId];
+        const dx = p2.x - p1.x, dy = p2.y - p1.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const mx = (p1.x + p2.x) / 2 + (-dy / dist) * 18;
+        const my = (p1.y + p2.y) / 2 + (dx / dist) * 18;
+        const pad = 25;
+        const sLen = Math.hypot(mx - p1.x, my - p1.y) || 1;
+        const eLen = Math.hypot(p2.x - mx, p2.y - my) || 1;
+        const x1 = p1.x + ((mx - p1.x) / sLen) * pad;
+        const y1 = p1.y + ((my - p1.y) / sLen) * pad;
+        const x2 = p2.x - ((p2.x - mx) / eLen) * pad;
+        const y2 = p2.y - ((p2.y - my) / eLen) * pad;
+        const col = i % 2 === 0 ? '#10b981' : '#f43f5e';
+        return `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${col}" stroke-width="2" stroke-opacity="0.8" marker-end="url(#arrow-${i % 2})" />`;
+      }).join('');
+
+      const nodes = members.map(m => {
+        const p = pos[m.id];
+        const shortName = m.name.length > 10 ? m.name.slice(0, 9) + '…' : m.name;
+        return `<g><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="22" fill="${cardBg}" stroke="${borderCol}" stroke-width="2" /><text x="${p.x.toFixed(1)}" y="${(p.y + 4).toFixed(1)}" text-anchor="middle" fill="${fg}" font-size="12" font-weight="600">${escapeHtml(shortName)}</text></g>`;
+      }).join('');
+
+      svg.innerHTML = `
+        <defs>
+          <marker id="arrow-0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" /></marker>
+          <marker id="arrow-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e" /></marker>
+        </defs>
+        ${arrows}${nodes}
+      `;
+
+      document.getElementById('gift-pairs-table').innerHTML = members.map(g => {
+        const r = getMemberById(state.draw.assignments[g.id].receiverId);
+        return `<div class="inner-box row-between"><span style="font-weight:600;">${escapeHtml(g.name)}</span><span class="muted">🎁 →</span><strong style="color:#10b981;">${escapeHtml(r.name)}</strong></div>`;
+      }).join('');
+    }
+
+    function showDecodedResult(raw) {
+      const err = document.getElementById('decode-error');
+      const res = document.getElementById('decode-result');
+      err.classList.add('hidden');
+      res.classList.add('hidden');
+      try {
+        const data = decodeSecretCode(raw);
+        res.innerHTML = `
+          <div><span class="animate-gift">🎁</span></div>
+          <div class="tiny">${escapeHtml(data.t || 'Family Chrisma')}</div>
+          <p><strong>${escapeHtml(data.g)}</strong>, your secret Chrisma is:</p>
+          <div class="reveal-box"><div class="reveal-name">${escapeHtml(data.r)}</div></div>
+          ${data.h ? `<div class="inner-box" style="text-align:left;"><strong>💡 Gift Hint:</strong> ${escapeHtml(data.h)}</div>` : ''}
+          <div class="row" style="justify-content:center;">
+            ${data.b ? `<span class="badge">💰 Budget: ${escapeHtml(data.b)}</span>` : ''}
+            ${data.d ? `<span class="badge">📅 ${escapeHtml(data.d)}</span>` : ''}
+          </div>
+          ${data.m ? `<div class="mission-box"><strong>🕵️ Secret Mission:</strong> ${escapeHtml(data.m)}</div>` : ''}
+        `;
+        res.classList.remove('hidden');
+        launchConfetti();
+      } catch (_) {
+        err.textContent = 'Could not read that code. Make sure you pasted the complete CHRISMA-... code.';
+        err.classList.remove('hidden');
+      }
+    }
+
+    function render() {
+      renderHeader();
+      renderSetup();
+      renderWhatsApp();
+      renderDraw();
+      renderParty();
+    }
+
+    // Events
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    });
+
+    document.getElementById('input-title').addEventListener('input', e => { state.eventTitle = e.target.value; saveState(); renderHeader(); });
+    document.getElementById('input-budget').addEventListener('input', e => { state.budget = e.target.value; saveState(); });
+    document.getElementById('input-date').addEventListener('input', e => { state.exchangeDate = e.target.value; saveState(); });
+    document.getElementById('input-pin').addEventListener('input', e => { state.organizerPin = e.target.value; organizerUnlockedSession = false; saveState(); });
+    document.getElementById('input-missions').addEventListener('change', e => { state.includeMissions = e.target.checked; saveState(); renderWhatsApp(); });
+    document.getElementById('input-symmetric').addEventListener('change', e => { state.symmetricExclusions = e.target.checked; saveState(); });
+
+    document.getElementById('btn-sample-names').addEventListener('click', () => {
+      state.members = SAMPLE_11_NAMES.map(name => ({ id: uid(), name, hint: '', excludeIds: [] }));
+      expandedExclusionsId = null;
+      saveState();
+      render();
+    });
+
+    document.getElementById('btn-open-paste').addEventListener('click', () => {
+      document.getElementById('paste-box').classList.remove('hidden');
+      document.getElementById('paste-textarea').focus();
+    });
+    document.getElementById('btn-close-paste').addEventListener('click', () => document.getElementById('paste-box').classList.add('hidden'));
+    document.getElementById('btn-apply-paste').addEventListener('click', () => {
+      const names = document.getElementById('paste-textarea').value.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+      if (!names.length) return;
+      state.members = names.map(name => ({ id: uid(), name, hint: '', excludeIds: [] }));
+      while (state.members.length < 11) state.members.push({ id: uid(), name: '', hint: '', excludeIds: [] });
+      document.getElementById('paste-box').classList.add('hidden');
+      document.getElementById('paste-textarea').value = '';
+      expandedExclusionsId = null;
+      saveState();
+      render();
+    });
+
+    document.getElementById('btn-add-member').addEventListener('click', () => {
+      state.members.push({ id: uid(), name: '', hint: '', excludeIds: [] });
+      saveState();
+      render();
+    });
+    document.getElementById('btn-reset-11').addEventListener('click', () => {
+      state.members = createDefaultMembers(11);
+      expandedExclusionsId = null;
+      saveState();
+      render();
+    });
+
+    const membersListEl = document.getElementById('members-list');
+    membersListEl.addEventListener('input', e => {
+      const nId = e.target.getAttribute('data-member-name');
+      if (nId) {
+        const m = state.members.find(x => x.id === nId);
+        if (m) { m.name = e.target.value; saveState(); document.getElementById('named-counter').textContent = getActiveMembers().length; renderHeader(); }
+        return;
+      }
+      const hId = e.target.getAttribute('data-member-hint');
+      if (hId) {
+        const m = state.members.find(x => x.id === hId);
+        if (m) { m.hint = e.target.value; saveState(); }
+      }
+    });
+
+    membersListEl.addEventListener('click', e => {
+      const tBtn = e.target.closest('[data-toggle-exclusions]');
+      if (tBtn) {
+        const id = tBtn.getAttribute('data-toggle-exclusions');
+        expandedExclusionsId = expandedExclusionsId === id ? null : id;
+        renderSetup();
+        return;
+      }
+      const rBtn = e.target.closest('[data-remove-member]');
+      if (rBtn) {
+        const id = rBtn.getAttribute('data-remove-member');
+        state.members = state.members.filter(x => x.id !== id);
+        state.members.forEach(x => { x.excludeIds = (x.excludeIds || []).filter(eid => eid !== id); });
+        saveState();
+        render();
+      }
+    });
+
+    membersListEl.addEventListener('change', e => {
+      const gId = e.target.getAttribute('data-excl-giver');
+      const tId = e.target.getAttribute('data-excl-target');
+      if (!gId || !tId) return;
+      const g = state.members.find(x => x.id === gId);
+      const t = state.members.find(x => x.id === tId);
+      if (!g || !t) return;
+      const setEx = (m, oId, add) => {
+        m.excludeIds = m.excludeIds || [];
+        if (add && !m.excludeIds.includes(oId)) m.excludeIds.push(oId);
+        if (!add) m.excludeIds = m.excludeIds.filter(x => x !== oId);
+      };
+      setEx(g, tId, e.target.checked);
+      if (state.symmetricExclusions) setEx(t, gId, e.target.checked);
+      saveState();
+      renderSetup();
+    });
+
+    function createNewDraw(targetTab = 'whatsapp') {
+      const err = document.getElementById('setup-error');
+      err.classList.add('hidden');
+      const active = getActiveMembers();
+      if (active.length < 3) {
+        err.textContent = 'Please enter at least 3 family member names.';
+        err.classList.remove('hidden'); return;
+      }
+      const lower = active.map(m => m.name.trim().toLowerCase());
+      if (new Set(lower).size !== lower.length) {
+        err.textContent = 'Two family members have the exact same name. Add an initial or nickname!';
+        err.classList.remove('hidden'); return;
+      }
+      const blankCount = state.members.length - active.length;
+      if (blankCount > 0 && state.members.length === 11) {
+        err.textContent = `You filled ${active.length} of 11 slots (${blankCount} blank). Fill all 11 names or remove empty rows with ✕.`;
+        err.classList.remove('hidden'); return;
+      }
+
+      const snapshot = active.map(m => ({
+        id: m.id, name: m.name.trim(), hint: m.hint.trim(),
+        excludeIds: (m.excludeIds || []).filter(eid => active.some(a => a.id === eid))
+      }));
+      const raw = solveChrismaDraw(snapshot);
+      if (!raw) {
+        err.textContent = 'No valid draw possible with those "Cannot Draw" rules. Remove one or two rules and try again.';
+        err.classList.remove('hidden'); return;
+      }
+
+      const missions = shuffle(SECRET_MISSIONS);
+      const assignments = {};
+      snapshot.forEach((m, i) => {
+        assignments[m.id] = {
+          receiverId: raw[m.id],
+          mission: missions[i % missions.length],
+          revealed: false,
+          locked: false,
+          waSent: false,
+          guessId: '',
+          guessedCorrectly: null,
+          partyRevealed: false
+        };
+      });
+
+      state.draw = { createdAt: Date.now(), membersSnapshot: snapshot, assignments };
+      state.circleVisible = false;
+      state.activeTab = targetTab;
+      saveState();
+      render();
+    }
+
+    document.getElementById('btn-generate-draw').addEventListener('click', () => createNewDraw('whatsapp'));
+
+    // WhatsApp Tab Events
+    document.querySelectorAll('input[name="wa-mode"]').forEach(r => {
+      r.addEventListener('change', e => { state.waMode = e.target.value; saveState(); renderWhatsApp(); });
+    });
+    document.getElementById('input-hosted-url').addEventListener('input', e => {
+      state.hostedUrl = e.target.value; saveState(); renderWhatsApp();
+    });
+
+    document.getElementById('wa-list').addEventListener('click', async e => {
+      const sendLink = e.target.closest('[data-wa-send]');
+      if (sendLink) {
+        const id = sendLink.getAttribute('data-wa-send');
+        state.draw.assignments[id].waSent = true;
+        saveState();
+        setTimeout(render, 200);
+        return;
+      }
+      const toggleBtn = e.target.closest('[data-toggle-sent]');
+      if (toggleBtn) {
+        const id = toggleBtn.getAttribute('data-toggle-sent');
+        state.draw.assignments[id].waSent = !state.draw.assignments[id].waSent;
+        saveState();
+        render();
+        return;
+      }
+      const copyBtn = e.target.closest('[data-wa-copy]');
+      if (copyBtn) {
+        const id = copyBtn.getAttribute('data-wa-copy');
+        const m = getMemberById(id);
+        const msg = buildWhatsAppMessage(m, state.draw.assignments[id]);
+        try {
+          await navigator.clipboard.writeText(msg);
+          copyBtn.textContent = 'Copied ✅';
+          state.draw.assignments[id].waSent = true;
+          saveState();
+          setTimeout(() => render(), 1200);
+        } catch (_) {
+          prompt(`Copy WhatsApp message for ${m.name}:`, msg);
+        }
+      }
+    });
+
+    function reshuffleCurrentDraw() {
+      requireOrganizerAuth(() => {
+        const snapshot = state.draw.membersSnapshot;
+        const raw = solveChrismaDraw(snapshot);
+        if (!raw) return;
+        const missions = shuffle(SECRET_MISSIONS);
+        snapshot.forEach((m, i) => {
+          state.draw.assignments[m.id] = {
+            receiverId: raw[m.id], mission: missions[i % missions.length],
+            revealed: false, locked: false, waSent: false,
+            guessId: '', guessedCorrectly: null, partyRevealed: false
+          };
+        });
+        state.circleVisible = false;
+        saveState();
+        render();
+      });
+    }
+
+    function resetDrawToSetup() {
+      requireOrganizerAuth(() => {
+        state.draw = null; state.circleVisible = false; state.activeTab = 'setup';
+        saveState(); render();
+      });
+    }
+
+    document.getElementById('btn-wa-reshuffle').addEventListener('click', reshuffleCurrentDraw);
+    document.getElementById('btn-wa-reset').addEventListener('click', resetDrawToSetup);
+    document.getElementById('btn-reshuffle').addEventListener('click', reshuffleCurrentDraw);
+    document.getElementById('btn-clear-draw').addEventListener('click', resetDrawToSetup);
+
+    // Pass-the-phone Reveal Modal
+    document.getElementById('draw-grid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-open-reveal]');
+      if (!btn || btn.disabled) return;
+      const gId = btn.getAttribute('data-open-reveal');
+      const g = getMemberById(gId);
+      if (!g) return;
+      currentModalGiverId = gId;
+      document.getElementById('curtain-name').textContent = `Pass to ${g.name}`;
+      document.getElementById('curtain-btn-name').textContent = g.name;
+      document.getElementById('modal-curtain').classList.remove('hidden');
+      document.getElementById('modal-revealed').classList.add('hidden');
+      document.getElementById('reveal-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-cancel-modal').addEventListener('click', () => {
+      currentModalGiverId = null;
+      document.getElementById('reveal-modal').classList.add('hidden');
+    });
+
+    document.getElementById('btn-unwrap-gift').addEventListener('click', () => {
+      if (!currentModalGiverId || !state.draw) return;
+      const g = getMemberById(currentModalGiverId);
+      const entry = state.draw.assignments[currentModalGiverId];
+      const r = getMemberById(entry.receiverId);
+      entry.revealed = true;
+      saveState();
+
+      document.getElementById('reveal-giver-name').textContent = g.name;
+      document.getElementById('reveal-receiver-name').textContent = r.name;
+
+      const hintBox = document.getElementById('reveal-hint-box');
+      if (r.hint) {
+        document.getElementById('reveal-hint-text').textContent = r.hint;
+        hintBox.classList.remove('hidden');
+      } else hintBox.classList.add('hidden');
+
+      const pills = [];
+      if (state.budget.trim()) pills.push(`<span class="badge">💰 Budget: ${escapeHtml(state.budget.trim())}</span>`);
+      if (state.exchangeDate.trim()) pills.push(`<span class="badge">📅 ${escapeHtml(state.exchangeDate.trim())}</span>`);
+      document.getElementById('reveal-meta-box').innerHTML = pills.join('');
+
+      const mBox = document.getElementById('reveal-mission-box');
+      if (state.includeMissions !== false) {
+        document.getElementById('reveal-mission-text').textContent = entry.mission;
+        mBox.classList.remove('hidden');
+      } else mBox.classList.add('hidden');
+
+      document.getElementById('modal-curtain').classList.add('hidden');
+      document.getElementById('modal-revealed').classList.remove('hidden');
+      launchConfetti();
+    });
+
+    document.getElementById('btn-reroll-mission').addEventListener('click', () => {
+      if (!currentModalGiverId || !state.draw) return;
+      const entry = state.draw.assignments[currentModalGiverId];
+      const others = SECRET_MISSIONS.filter(m => m !== entry.mission);
+      entry.mission = others[cryptoRandInt(others.length)];
+      document.getElementById('reveal-mission-text').textContent = entry.mission;
+      saveState();
+    });
+
+    document.getElementById('btn-lock-card').addEventListener('click', () => {
+      if (currentModalGiverId && state.draw) {
+        state.draw.assignments[currentModalGiverId].locked = true;
+        saveState();
+      }
+      currentModalGiverId = null;
+      document.getElementById('reveal-modal').classList.add('hidden');
+      render();
+    });
+
+    // Organizer unlock
+    document.getElementById('btn-toggle-organizer').addEventListener('click', () => {
+      const panel = document.getElementById('organizer-panel');
+      if (!panel.classList.contains('hidden')) { panel.classList.add('hidden'); return; }
+      requireOrganizerAuth(() => panel.classList.remove('hidden'));
+    });
+
+    document.getElementById('btn-unlock-member').addEventListener('click', () => {
+      if (!state.draw) return;
+      const id = document.getElementById('unlock-select').value;
+      if (state.draw.assignments[id]) {
+        state.draw.assignments[id].locked = false;
+        saveState();
+        renderDraw();
+      }
+    });
+
+    // Party Guess & Circle
+    document.getElementById('party-grid').addEventListener('change', e => {
+      const rId = e.target.getAttribute('data-guess-select');
+      if (!rId || !state.draw) return;
+      state.draw.assignments[rId].guessId = e.target.value;
+      saveState();
+    });
+
+    document.getElementById('party-grid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-party-reveal]');
+      if (!btn || !state.draw) return;
+      const rId = btn.getAttribute('data-party-reveal');
+      const giverEntry = Object.entries(state.draw.assignments).find(([, v]) => v.receiverId === rId);
+      const actualGiverId = giverEntry ? giverEntry[0] : null;
+      const partyState = state.draw.assignments[rId];
+      partyState.partyRevealed = true;
+      partyState.guessedCorrectly = Boolean(partyState.guessId && partyState.guessId === actualGiverId);
+      saveState();
+      if (partyState.guessedCorrectly) launchConfetti();
+      renderParty();
+    });
+
+    document.getElementById('btn-show-circle').addEventListener('click', () => {
+      requireOrganizerAuth(() => { state.circleVisible = true; saveState(); renderParty(); launchConfetti(); });
+    });
+    document.getElementById('btn-hide-circle').addEventListener('click', () => {
+      state.circleVisible = false; saveState(); renderParty();
+    });
+
+    // Secret Code Decoder + URL #code= deep-link support
+    document.getElementById('btn-decode-code').addEventListener('click', () => {
+      showDecodedResult(document.getElementById('decode-input').value);
+    });
+
+    // PIN Modal
+    document.getElementById('btn-pin-cancel').addEventListener('click', () => {
+      pendingPinCallback = null;
+      document.getElementById('pin-modal').classList.add('hidden');
+    });
+
+    function submitPin() {
+      if (document.getElementById('pin-prompt-input').value.trim() === (state.organizerPin || '').trim()) {
+        organizerUnlockedSession = true;
+        document.getElementById('pin-modal').classList.add('hidden');
+        const cb = pendingPinCallback; pendingPinCallback = null;
+        if (cb) cb();
+      } else {
+        document.getElementById('pin-prompt-error').classList.remove('hidden');
+      }
+    }
+    document.getElementById('btn-pin-submit').addEventListener('click', submitPin);
+    document.getElementById('pin-prompt-input').addEventListener('keydown', e => { if (e.key === 'Enter') submitPin(); });
+
+    // Check URL hash #code=... for 1-tap WhatsApp links
+    function checkHashCode() {
+      const hash = location.hash || '';
+      const match = hash.match(/code=([^&]+)/);
+      if (match) {
+        const code = decodeURIComponent(match[1]);
+        state.activeTab = 'code';
+        render();
+        document.getElementById('decode-input').value = code;
+        showDecodedResult(code);
+        return true;
+      }
+      return false;
+    }
+
+    window.addEventListener('hashchange', checkHashCode);
+    if (!checkHashCode()) render();
+  </script>
+</body>
+</html>
