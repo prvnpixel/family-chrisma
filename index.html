@@ -241,6 +241,13 @@
           </label>
         </div>
 
+        <div class="inner-box stack-sm">
+          <label class="stack-sm">
+            <span class="tiny"><strong>🛡️ Organizer Browser Guard</strong> (blocks opening other players' links on this browser)</span>
+            <select id="select-organizer-self"></select>
+          </label>
+        </div>
+
         <div class="row-between" style="padding-top:10px;border-top:1px solid var(--border);">
           <label class="row" style="cursor:pointer;font-size:0.84rem;">
             <input id="input-symmetric" type="checkbox" checked />
@@ -275,6 +282,13 @@
 
         <div id="members-list" class="stack"></div>
         <div id="setup-error" class="alert-error hidden"></div>
+
+        <div class="inner-box stack-sm">
+          <label class="stack-sm">
+            <span class="tiny"><strong>🛡️ Organizer Browser Guard</strong> (blocks opening other players' links on this browser)</span>
+            <select id="select-organizer-self"></select>
+          </label>
+        </div>
 
         <div class="row-between" style="padding-top:10px;border-top:1px solid var(--border);">
           <p class="tiny">Creates 11 scrambled private links. No answer key is kept anywhere.</p>
@@ -372,6 +386,7 @@
 
   <script>
     const STORAGE_KEY = 'chrisma_blind_v2';
+    const GUARD_STORAGE_KEY = 'chrisma_org_guard_v1';
     const CODE_SALT = 'CHRISMA2026BLIND';
 
     const SAMPLE_11_NAMES = [
@@ -408,6 +423,7 @@
         budget: '',
         exchangeDate: 'Dec 25',
         hostedUrl: detectHostedUrl(),
+        organizerSelfId: '',
         symmetricExclusions: true,
         members: createDefaultMembers(11),
         draw: null,
@@ -421,6 +437,32 @@
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function loadGuardMap() {
+      try {
+        const raw = localStorage.getItem(GUARD_STORAGE_KEY);
+        return raw ? (JSON.parse(raw) || {}) : {};
+      } catch (_) { return {}; }
+    }
+
+    function saveGuardRule(drawId, allowedName) {
+      try {
+        const map = loadGuardMap();
+        map[drawId] = { allowedName: allowedName || null, createdAt: Date.now() };
+        localStorage.setItem(GUARD_STORAGE_KEY, JSON.stringify(map));
+      } catch (_) {}
+    }
+
+    function isBlockedByOrganizerGuard(data) {
+      if (!data || !data.id) return null;
+      const rule = loadGuardMap()[data.id];
+      if (!rule) return null;
+      if (!rule.allowedName) return rule;
+      if (rule.allowedName.trim().toLowerCase() !== String(data.g || '').trim().toLowerCase()) {
+        return rule;
+      }
+      return null;
     }
 
     function escapeHtml(str) {
@@ -697,11 +739,26 @@
       });
     }
 
+    function renderOrganizerSelfSelect() {
+      const sel = document.getElementById('select-organizer-self');
+      if (!sel) return;
+      const active = getActiveMembers();
+      if (state.organizerSelfId && !active.some(m => m.id === state.organizerSelfId)) {
+        state.organizerSelfId = '';
+      }
+      sel.innerHTML = [
+        `<option value="">I am only organizing (block ALL 11 links on this browser)</option>`,
+        ...active.map(m => `<option value="${m.id}">I am playing too — only allow: ${escapeHtml(m.name.trim())}</option>`)
+      ].join('');
+      sel.value = state.organizerSelfId || '';
+    }
+
     function renderSetup() {
       document.getElementById('input-title').value = state.eventTitle || '';
       document.getElementById('input-budget').value = state.budget || '';
       document.getElementById('input-date').value = state.exchangeDate || '';
       document.getElementById('input-symmetric').checked = state.symmetricExclusions !== false;
+      renderOrganizerSelfSelect();
 
       document.getElementById('named-counter').textContent = getActiveMembers().length;
       document.getElementById('total-counter').textContent = state.members.length;
@@ -758,12 +815,13 @@
       document.getElementById('wa-list').innerHTML = entries.map((entry, idx) => {
         const msg = buildBlindWhatsAppMessage(entry);
         const waHref = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        const isSelf = state.draw.allowedName && state.draw.allowedName === entry.name;
         return `
           <div class="card stack-sm" style="${entry.waSent ? 'border-color:rgba(16,185,129,0.45);' : ''}">
             <div class="row-between">
               <div>
                 <div class="tiny">Member ${idx + 1}</div>
-                <div style="font-weight:700;font-size:1rem;">${escapeHtml(entry.name)}</div>
+                <div style="font-weight:700;font-size:1rem;">${escapeHtml(entry.name)} ${isSelf ? '<span class="badge badge-emerald" style="margin-left:4px;">You 👤</span>' : ''}</div>
               </div>
               <button type="button" data-toggle-sent="${entry.id}" class="${entry.waSent ? 'badge badge-emerald' : 'badge'}" style="cursor:pointer;">
                 ${entry.waSent ? 'Sent ✅' : 'Pending'}
@@ -775,6 +833,7 @@
               </a>
               <button type="button" data-wa-copy="${entry.id}">📋 Copy Link</button>
             </div>
+            ${isSelf ? `<button type="button" data-open-self="${entry.id}" class="btn-primary full" style="margin-top:2px;">🎁 Open My Own Match</button>` : ''}
           </div>
         `;
       }).join('');
@@ -788,6 +847,19 @@
       res.classList.add('hidden');
       try {
         const data = decodeSecretCode(raw);
+        const blockedRule = isBlockedByOrganizerGuard(data);
+        if (blockedRule) {
+          form.classList.add('hidden');
+          res.innerHTML = `
+            <div style="font-size:2.6rem;">🛡️</div>
+            <div class="tiny" style="color:var(--rose);font-weight:700;text-transform:uppercase;">Organizer Browser Guard</div>
+            <h2 style="font-size:1.18rem;">Blocked on Organizer's Browser</h2>
+            <p class="muted">This link belongs to <strong>${escapeHtml(data.g)}</strong>. Because this browser created the draw, opening ${blockedRule.allowedName ? "other family members'" : "players'"} links is blocked here.</p>
+            <p class="tiny">Send this link to ${escapeHtml(data.g)} on WhatsApp so they can open it on their own phone.</p>
+          `;
+          res.classList.remove('hidden');
+          return;
+        }
 
         if (requireTapCurtain) {
           form.classList.add('hidden');
@@ -844,6 +916,7 @@
     document.getElementById('input-budget').addEventListener('input', e => { state.budget = e.target.value; saveState(); });
     document.getElementById('input-date').addEventListener('input', e => { state.exchangeDate = e.target.value; saveState(); });
     document.getElementById('input-symmetric').addEventListener('change', e => { state.symmetricExclusions = e.target.checked; saveState(); });
+    document.getElementById('select-organizer-self').addEventListener('change', e => { state.organizerSelfId = e.target.value; saveState(); });
 
     document.getElementById('btn-sample-names').addEventListener('click', () => {
       state.members = SAMPLE_11_NAMES.map(name => ({ id: uid(), name, hint: '', excludeIds: [] }));
@@ -886,7 +959,7 @@
       const nId = e.target.getAttribute('data-member-name');
       if (nId) {
         const m = state.members.find(x => x.id === nId);
-        if (m) { m.name = e.target.value; saveState(); document.getElementById('named-counter').textContent = getActiveMembers().length; renderHeader(); }
+        if (m) { m.name = e.target.value; saveState(); document.getElementById('named-counter').textContent = getActiveMembers().length; renderHeader(); renderOrganizerSelfSelect(); }
         return;
       }
       const hId = e.target.getAttribute('data-member-hint');
@@ -932,16 +1005,21 @@
       renderSetup();
     });
 
-    function generateBlindDraw(snapshot) {
+    function generateBlindDraw(snapshot, selfId) {
       const raw = solveChrismaDraw(snapshot);
       if (!raw) return null;
       const byId = Object.fromEntries(snapshot.map(m => [m.id, m]));
       const title = state.eventTitle.trim() || 'Family Christmas 2026';
+      const drawId = 'd_' + Math.random().toString(36).slice(2, 10);
+      const selfMember = snapshot.find(m => m.id === selfId);
+      const allowedName = selfMember ? selfMember.name : null;
+      saveGuardRule(drawId, allowedName);
 
       // Immediately scramble into opaque per-person codes; never store plaintext receiverId anywhere!
-      return snapshot.map(giver => {
+      const entries = snapshot.map(giver => {
         const receiver = byId[raw[giver.id]];
         const code = encodeSecretCode({
+          id: drawId,
           t: title,
           g: giver.name,
           r: receiver.name,
@@ -951,6 +1029,7 @@
         });
         return { id: giver.id, name: giver.name, code, waSent: false };
       });
+      return { drawId, allowedName, entries };
     }
 
     document.getElementById('btn-generate-draw').addEventListener('click', () => {
@@ -976,13 +1055,13 @@
         id: m.id, name: m.name.trim(), hint: m.hint.trim(),
         excludeIds: (m.excludeIds || []).filter(eid => active.some(a => a.id === eid))
       }));
-      const entries = generateBlindDraw(snapshot);
-      if (!entries) {
+      const result = generateBlindDraw(snapshot, state.organizerSelfId);
+      if (!result) {
         err.textContent = 'No valid draw possible with those "Cannot Draw" rules. Remove one or two rules and try again.';
         err.classList.remove('hidden'); return;
       }
 
-      state.draw = { createdAt: Date.now(), snapshot, entries };
+      state.draw = { createdAt: Date.now(), drawId: result.drawId, allowedName: result.allowedName, snapshot, entries: result.entries };
       state.activeTab = 'whatsapp';
       saveState();
       render();
@@ -1020,14 +1099,27 @@
         if (!entry) return;
         const ok = await copyTextSafe(buildBlindWhatsAppMessage(entry), `Private Link for ${entry.name}`, copyBtn);
         if (ok) { entry.waSent = true; saveState(); setTimeout(render, 800); }
+        return;
+      }
+      const selfBtn = e.target.closest('[data-open-self]');
+      if (selfBtn) {
+        const id = selfBtn.getAttribute('data-open-self');
+        const entry = state.draw.entries.find(x => x.id === id);
+        if (!entry) return;
+        state.activeTab = 'code';
+        saveState();
+        render();
+        document.getElementById('decode-input').value = entry.code;
+        showDecodedResult(entry.code, true);
       }
     });
 
     document.getElementById('btn-wa-reshuffle').addEventListener('click', () => {
       if (!state.draw) return;
-      const entries = generateBlindDraw(state.draw.snapshot);
-      if (!entries) return;
-      state.draw = { createdAt: Date.now(), snapshot: state.draw.snapshot, entries };
+      const selfMember = state.draw.snapshot.find(m => m.name === state.draw.allowedName);
+      const result = generateBlindDraw(state.draw.snapshot, selfMember ? selfMember.id : '');
+      if (!result) return;
+      state.draw = { createdAt: Date.now(), drawId: result.drawId, allowedName: result.allowedName, snapshot: state.draw.snapshot, entries: result.entries };
       saveState();
       render();
       launchConfetti();
